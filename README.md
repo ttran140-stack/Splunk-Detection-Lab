@@ -1,6 +1,7 @@
 # Splunk-Detection-Lab
 
-### A lab to learn more about real world-attacks, networks, as well as getting hands-on experience with Splunk Enterprise.
+### Purpose 🎯
+* Create a virtualized lab to be able to learn more about realistic cyber-attacks and to get hands-on experience with Splunk.
 
 
 
