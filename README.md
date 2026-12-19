@@ -17,5 +17,6 @@
     * **Virtual Machines**:
         * **Victim VM**: Monitored Windows 10 machine, with Splunk Enterprise server for log ingestion
         * **Attacker VM**: Kali Linux Machine
-            *Tools: Nmap, Hydra, Metasploit
+            * Tools: Nmap, Hydra, Metasploit
 
+## Network Telemetry/Log Sources
