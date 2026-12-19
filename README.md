@@ -1,4 +1,6 @@
 # Splunk-Detection-Lab
-A SOC analyst detection lab project that uses Splunk to be able to detect a couple of common cyber-attacks.
 
-Hello
+### A lab to learn more about real world-attacks, networks, as well as getting hands-on experience with Splunk Enterprise.
+
+
+
