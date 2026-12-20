@@ -23,10 +23,20 @@
 
 
 
-## Network Telemetry/Log Sources
+## Network Telemetry/Log Sources 🛜 
 | Log Source | Index | Purpose |
 | :--- | :--- | :--- |
 | **Sysmon** | `sysmon` | Process creation (Event ID 1), network connections (Event ID 3) |
 | **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625) and firewall/filtering platform connections (5156). | 
 
 
+
+## Detection Instances 🔎
+
+1. Nmap Scan
+
+2. Brute Force Attack
+
+3. Suspicious Powershell
+
+4. 
