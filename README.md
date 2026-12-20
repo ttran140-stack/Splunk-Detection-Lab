@@ -9,6 +9,8 @@
 * **Threat Simulation**: Perform common cyber attack techniques from an attacker VM to a monitored victim VM.
 * **Detection**: Use refined SPL querying to detect valid attack logs, mapped to MITRE ATT&CK Framework.
 
+
+
 ## Project Architecture 🧱
 * **Hypervisor**: VMWare Workstation Pro 17
 * **Network Configuration**: Isolated LAN segment (SOC1-network, 192.168.1.x /24) for attack simulation, with temporary NAT for installation/baseline documentation
@@ -19,8 +21,12 @@
         * **Attacker VM**: Kali Linux Machine
             * Tools: Nmap, Hydra, Metasploit
 
+
+
 ## Network Telemetry/Log Sources
 | Log Source | Index | Purpose |
 | :--- | :--- | :--- |
 | **Sysmon** | `sysmon` | Process creation (Event ID 1), network connections (Event ID 3) |
 | **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625) and firewall/filtering platform connections (5156). | 
+
+
