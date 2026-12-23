@@ -21,7 +21,7 @@ ___
 
 ### Windows 10 Victim VM:
 ![Windows 10 Victim VM](images/vmware-victimvm.png)
-
+<br>
 ### Kali LInux Attacker VM:
 ![Kali Linux Attacker VM](images/vmware-attackervm.png)
 
@@ -30,6 +30,8 @@ ___
 
 
 **Network isolation:** the goal is to keep attack traffic contained, so that there is no leakage to the host machine. A VMware LAN segment is VM-to-VM only (no internet, no host access), so Splunk is used from a browser inside the Windows VM (`http://localhost:8000`).
+
+___
 
 
 ## 2. Moving files into an offline VM
@@ -40,6 +42,7 @@ A LAN segment has no internet, so this lab uses a **shared folder**:
 Files needed: 
 * Splunk Enterprise installer, Splunk Universal Forwarder installer, Sysmon, the SwiftOnSecurity config, Splunk Add-on for Microsoft Windows, Splunk Add-on for Sysmon. 
 
+___
 
 ## 3. Windows 10 VM Configuration (Victim)
 
@@ -53,6 +56,7 @@ The victim is intentionally weak so there is something to attack. Record exactly
 | Windows Firewall | `On, with rules listed below` | Must be on to generate 5157/5152 events |
 | Defender | `Off` | Affects some scenarios |
 
+___
 
 ## 4. Windows audit policy
 
@@ -87,7 +91,7 @@ Ensure that the firewall is on in powershell using:
 ```powershell
 Get-NetFirewallProfile | Select Name, Enabled
 ```
-
+___
 
 ## 5. Sysmon
 
@@ -115,6 +119,7 @@ Event Viewer path: **Applications and Services Logs → Microsoft → Windows �
 
 **Why a config file:** without one Sysmon logs very little. The SwiftOnSecurity config is a well-known community baseline. It filters some events, which matters later when judging what Sysmon can and cannot detect.
 
+___
 
 ## 6. Splunk Enterprise
 
@@ -175,6 +180,7 @@ The forwarder is a lightweight agent that reads logs and sends them to Splunk En
 | Install path | `C:\Program Files\SplunkUniversalForwarder` |
 | Receiving port on Splunk Enterprise | `9997` (Settings → Forwarding and receiving → Configure receiving) |
 
+___
 
 ## 7. Verification checklist
 
