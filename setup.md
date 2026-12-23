@@ -70,7 +70,7 @@ auditpol /set /subcategory:"Filtering Platform Connection" /success:enable /fail
 auditpol /set /subcategory:"Filtering Platform Packet Drop" /success:enable /failure:enable
 ```
 
-![Windows Audit Policy Config](images/lan-segment-SOC1-network.png)
+![Windows Audit Policy Config](images/filter-packetdrop.png)
 
 * After checking the current state again, both subcategories should have a status of "Success and Failure"
 
@@ -105,6 +105,9 @@ Verify that Sysmon is working using Powershell:
 Get-Service Sysmon64
 Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 5
 ```
+* Outputs should return that Sysmon is running, and show that logs are being recorded:
+![Verify that Sysmon is working](images\sysmon-verification.png)
+
 
 Event Viewer path: **Applications and Services Logs → Microsoft → Windows → Sysmon → Operational**.
 
@@ -143,6 +146,9 @@ After installing, confirm both are enabled in Splunk Search:
 ```
 | rest /services/apps/local | search title="*windows*" OR title="*sysmon*" | table title, version, disabled
 ```
+* Output:
+![Splunk Add-on search outputs](images/splunk-addons.png)
+
 
 ### Indexes
 Create Indexes for Windows Events and Sysmon:
@@ -151,6 +157,10 @@ Create Indexes for Windows Events and Sysmon:
 |---|---|
 | `wineventlog` | Security, System, Application, PowerShell logs |
 | `sysmon` | Sysmon Operational log |
+
+Confirm that both indexes are there (Settings → Data → Indexes):
+![Confirm Indexes](images/splunk_indexes.png)
+
 
 
 ### Universal Forwarder
@@ -169,17 +179,16 @@ The forwarder is a lightweight agent that reads logs and sends them to Splunk En
 | # | Check | Command / search | Pass |
 |---|---|---|---|
 | 1 | Connectivity | `ping <windows-ip>` from Kali | Replies, or `nmap -Pn` shows host up |
-| 2 | Disk space | `Get-PSDrive C` | 5 GB or more free |
-| 3 | Splunk running | `splunk.exe status` | `splunkd is running` |
-| 4 | Indexes exist | `\| eventcount summarize=false index=* \| dedup index \| table index` | `wineventlog`, `sysmon` listed |
-| 5 | Add-ons enabled | REST search above | `disabled=0` |
-| 7 | Sysmon running | `Get-Service Sysmon64` | Running |
-| 8 | Sysmon data in Splunk | `index=sysmon \| head 5` | Events with `Image`, `CommandLine` |
-| 9 | Windows data in Splunk | `index=wineventlog \| stats count by sourcetype` | Recent events |
-| 10 | Network audit events | `index=wineventlog (EventCode=5156 OR EventCode=5157 OR EventCode=5152) \| head 5` | Events present |
-| 11 | Data is current | `index=sysmon OR index=wineventlog \| stats latest(_time) by index` | Within the last minute or two |
-| 12 | Forwarder connected | `index=_internal source=*metrics.log* group=tcpin_connections \| stats count by hostname` | Forwarder host listed |
-| 13 | Field names confirmed | `index=wineventlog EventCode=5156 earliest=-24h \| head 100 \| fieldsummary \| table field, count` | `SourceAddress`, `DestPort`, `Direction` present |
+| 2 | Disk space | `Get-PSDrive C` in PowerShell | 5 GB+ free |
+| 3 | Splunk running | `cd Program Files/Splunk/bin/splunk.exe status` in CMD | `splunkd is running` |
+| 4 | Indexes exist | `\| eventcount summarize=false index=* \| dedup index \| table index` in Splunk Search | `wineventlog`, `sysmon` listed |
+| 5 | Add-ons enabled | `\|rest /services/apps/local \| search title="*windows*" OR title="*sysmon*" \| table title, version, disabled` in Splunk Search | `disabled=0` |
+| 7 | Sysmon running | `Get-Service Sysmon64` in PowerShell | Running |
+| 8 | Sysmon data in Splunk | `index=sysmon \| head 5` in Splunk Search | Events with `Image`, `CommandLine` |
+| 9 | Windows data in Splunk | `index=wineventlog \| stats count by sourcetype` in Splunk Search | Recent events |
+| 10 | Network audit events | `index=wineventlog (EventCode=5156 OR EventCode=5157 OR EventCode=5152) \| head 5` in Splunk Search | Events present |
+| 11 | Data is current | `index=sysmon OR index=wineventlog \| stats latest(_time) by index` in Splunk Search | Within the last minute or two |
+| 12 | Forwarder connected | `index=_internal source=*metrics.log* group=tcpin_connections \| stats count by hostname` in Splunk Search | Forwarder host listed |
 
 **Time range:** run these with a fixed range such as Last 24 hours, not "All time (real-time)".
 
