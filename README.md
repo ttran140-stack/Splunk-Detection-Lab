@@ -21,7 +21,7 @@
     * **Virtual Machines**:
         * **Victim VM**: Monitored Windows 10 machine, with Splunk Enterprise server for log ingestion
         * **Attacker VM**: Kali Linux Machine
-            * Tools: Nmap, Hydra, Metasploit
+            * Tools: Nmap, Hydra, Metasploit\
 
 
 
@@ -29,7 +29,7 @@
 | Log Source | Index | Purpose |
 | :--- | :--- | :--- |
 | **Sysmon** | `sysmon` | Process creation (Event ID 1), network connections (Event ID 3) |
-| **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625) and firewall/filtering platform connections (5156). | 
+| **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625) and firewall/filtering platform connections (5156). |\
 
 
 
@@ -38,7 +38,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Nmap Scan** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | 5152 | ✅ Detected |
 | 2 | **Brute Force Attack** | [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) | 4624, 4625 | 🔜 Planned |
-| 3 | **Suspicious PowerShell** | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1 | 🔜 Planned |
+| 3 | **Suspicious PowerShell** | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1 | 🔜 Planned |\
 
 
 
@@ -48,10 +48,10 @@
 * **SPL Querying**: Used `stats`, `dc`, and `where` to find real detections from raw log data.
 * **Attack Simulation**: Ran controlled, simulated scans/attacks through Kali Linux VM
 * **Threat Mapping**: Mapped attack simulations to MITRE ATT&CK
-* **Troubleshooting**: Worked through missing data, incorrect field names, low disk space, and other problems
+* **Troubleshooting**: Worked through missing data, incorrect field names, low disk space, and other problems\
 
 ## Lessons Learned 📝
 * **Windows doesn't log firewall activity by default.** Auditing has to be turned on via Admin PowerShell before logs can be seen.
 * **Field names must match exactly.** A wrong name shows an empty result instead of an error in Splunk, such as `Source_Address` when the data uses `SourceAddress`.
 * **Behavior is more reliable than an IP address when using Splunk Search.** An attacker can change their address, but a port scan still has to try many ports.
-* **Thresholds need tuning.** More than 20 ports works as a starting point in a small lab, but vulnerability scanners or other regular tools could trigger it on a real enterprise network. This in return could cause many false-positives
+* **Thresholds need tuning.** More than 20 ports works as a starting point in a small lab, but vulnerability scanners or other regular tools could trigger it on a real enterprise network. This in return could cause many false-positives\
