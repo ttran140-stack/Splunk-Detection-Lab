@@ -93,7 +93,7 @@ Ensure that the firewall is on in powershell using:
 ```powershell
 Get-NetFirewallProfile | Select Name, Enabled
 ```
-* Output Display:
+* Output Display:\
 ![Windows Firewall Check](images/Windows-firewall-check.png)
 ___
 
