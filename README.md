@@ -17,13 +17,13 @@
 ![Project Architecture](images/project-architecture.png)
 
 * **Hypervisor**: VMWare Workstation Pro 17
-* **Network Configuration**: Isolated LAN segment (SOC1-network, 192.168.1.x /24) for attack simulation, with temporary NAT for installation/baseline documentation
+* **Network Configuration**: Isolated LAN segment (SOC1-network, 192.168.20.x /24) for attack simulation, with temporary NAT for installation/baseline documentation
     * **Tools**: Splunk Enterprise, Sysmon, Splunk Universal Forwarder
     * **Indexes**: `wineventlog`, `sysmon`
     * **Virtual Machines**:
         * **Victim VM**: Monitored Windows 10 machine, with Splunk Enterprise server for log ingestion
         * **Attacker VM**: Kali Linux Machine
-            * Tools: Nmap, Hydra, Metasploit\
+            * Tools: Nmap, Hydra, Metasploit
 
 <br><br>
 
