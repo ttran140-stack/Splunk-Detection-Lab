@@ -21,9 +21,11 @@ ___
 
 ### Windows 10 Victim VM:
 ![Windows 10 Victim VM](images/vmware-victimvm.png)
-<br>
+
+
 ### Kali LInux Attacker VM:
 ![Kali Linux Attacker VM](images/vmware-attackervm.png)
+
 
 ### Network LAN Segment for both VMs:
 ![LAN Segment](images/lan-segment-SOC1-network.png)
