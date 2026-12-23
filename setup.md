@@ -17,6 +17,13 @@ This guide documents how this lab was set up to collect detection logs from Splu
 | Splunk | Splunk Enterprise 10.6.1.1 |
 | Forwarder | Splunk Universal Forwarder |
 
+### Windows 10 Victim VM:
+![Windows 10 Victim VM](images/vmware-victimvm.png)
+
+### Kali LInux Attacker VM:
+![Kali Linux Attacker VM](images/vmware-attackervm.png)
+
+
 **Network isolation:** the goal is to keep attack traffic contained, so that there is no leakage to the host machine. A VMware LAN segment is VM-to-VM only (no internet, no host access), so Splunk is used from a browser inside the Windows VM (`http://localhost:8000`).
 
 
@@ -111,11 +118,11 @@ Event Viewer path: **Applications and Services Logs → Microsoft → Windows �
 
 ### Add-ons
 
-An add-on teaches Splunk how to parse a data source (field extractions, sourcetypes, CIM field names). It does not collect data; `inputs.conf` does that.
+An add-on teaches Splunk how to parse, ingest, and normalize raw data from Windows and Microsoft Sysmon.
 
 Installed:
 - Splunk Add-on for Microsoft Windows (`Splunk_TA_windows`)
-- Splunk Add-on for Sysmon (5.0.1)
+- Splunk Add-on for Sysmon (`Splunk_TA_microsoft_sysmon`)
 
 Install through **Apps → Manage Apps → Install app from file**, or from the command line (more reliable here):
 
@@ -125,32 +132,20 @@ splunk.exe install app "C:\Temp\<addon-file>.tgz" -auth <user>:<password>
 splunk.exe restart
 ```
 
-If the app already exists, add `-update 1`. Confirm both are enabled:
+After installing, confirm both are enabled in Splunk Search:
 
 ```
 | rest /services/apps/local | search title="*windows*" OR title="*sysmon*" | table title, version, disabled
 ```
 
 ### Indexes
+Create Indexes for Windows Events and Sysmon:
 
 | Index | Contents |
 |---|---|
 | `wineventlog` | Security, System, Application, PowerShell logs |
 | `sysmon` | Sysmon Operational log |
 
-**Why separate indexes:** faster searches, cleaner organization, and independent retention. Create them under **Settings → Indexes**, or use `config/indexes.conf` in `etc\system\local`.
-
-### Inputs
-
-`config/inputs.conf` goes in `C:\Program Files\Splunk\etc\system\local\`. Edit it in an **Administrator** Notepad (right-click → Run as administrator) or Program Files will block the save. Check that the file name is not `inputs.conf.txt`.
-
-Check what Splunk loaded:
-
-```
-"C:\Program Files\Splunk\bin\splunk.exe" btool inputs list WinEventLog --debug
-```
-
-Restart Splunk after saving.
 
 ### Universal Forwarder
 
@@ -158,31 +153,12 @@ The forwarder is a lightweight agent that reads logs and sends them to Splunk En
 
 | Item | Value |
 |---|---|
-| Version | `<version>` |
+| Version | `10.9.0.3` |
 | Install path | `C:\Program Files\SplunkUniversalForwarder` |
 | Receiving port on Splunk Enterprise | `9997` (Settings → Forwarding and receiving → Configure receiving) |
-| Forwarder output | `config/outputs.conf` (sample) |
-| Logs the forwarder collects | `<list the WinEventLog stanzas>` |
-| Logs Splunk Enterprise collects directly | `<none, to avoid duplicates>` |
 
-Rules that prevent common problems:
-
-1. **Collect each log with one component only.** If both the forwarder and Splunk Enterprise read the Security log, every event is indexed twice and counts are inflated. Put the `WinEventLog` stanzas from `config/inputs.conf` in the **forwarder's** `etc\system\local\inputs.conf` and remove them from Splunk Enterprise's (or the reverse).
-2. Receiving must be enabled on Splunk Enterprise or the forwarder's events go nowhere.
-3. The forwarder service needs sufficient rights to read the Security log (Local System by default).
-
-Verify the forwarder is connected and nothing is duplicated:
-
-```
-index=_internal source=*metrics.log* group=tcpin_connections | stats count by hostname, sourceIp
-index=wineventlog earliest=-24h | stats count by host, source, EventRecordID | where count > 1
-```
-
-The first search should list the forwarder. The second should return no rows.
 
 ## 7. Verification checklist
-
-Run these before any attack and screenshot the results.
 
 | # | Check | Command / search | Pass |
 |---|---|---|---|
@@ -191,31 +167,18 @@ Run these before any attack and screenshot the results.
 | 3 | Splunk running | `splunk.exe status` | `splunkd is running` |
 | 4 | Indexes exist | `\| eventcount summarize=false index=* \| dedup index \| table index` | `wineventlog`, `sysmon` listed |
 | 5 | Add-ons enabled | REST search above | `disabled=0` |
-| 6 | Inputs loaded | `btool inputs list WinEventLog --debug` | All five stanzas present |
 | 7 | Sysmon running | `Get-Service Sysmon64` | Running |
 | 8 | Sysmon data in Splunk | `index=sysmon \| head 5` | Events with `Image`, `CommandLine` |
 | 9 | Windows data in Splunk | `index=wineventlog \| stats count by sourcetype` | Recent events |
 | 10 | Network audit events | `index=wineventlog (EventCode=5156 OR EventCode=5157 OR EventCode=5152) \| head 5` | Events present |
 | 11 | Data is current | `index=sysmon OR index=wineventlog \| stats latest(_time) by index` | Within the last minute or two |
 | 12 | Forwarder connected | `index=_internal source=*metrics.log* group=tcpin_connections \| stats count by hostname` | Forwarder host listed |
-| 13 | No duplicate events | duplicate search in the Universal Forwarder section | No rows |
-| 14 | Field names confirmed | `index=wineventlog EventCode=5156 earliest=-24h \| head 100 \| fieldsummary \| table field, count` | `SourceAddress`, `DestPort`, `Direction` present |
+| 13 | Field names confirmed | `index=wineventlog EventCode=5156 earliest=-24h \| head 100 \| fieldsummary \| table field, count` | `SourceAddress`, `DestPort`, `Direction` present |
 
-**Time range:** run these with a fixed range such as Last 24 hours, not "All time (real-time)". See [field-reference.md](field-reference.md) for field names.
+**Time range:** run these with a fixed range such as Last 24 hours, not "All time (real-time)".
 
-Take a **snapshot** of both VMs once everything passes (for example `pre-scan-baseline`).
+Take a **snapshot** of both VMs once everything passes for pre-attack baseline
 
-
-Other ways to reduce volume: disable the 5156 audit when not testing, set `current_only = 1` in `inputs.conf`, run `cleanmgr`, or expand the virtual disk in VMware.
-
-## 9. Optional hardening
-
-Splunk warns when `allowedDomainList` is empty in `alert_actions.conf` (it controls which email domains alerts may send to). It does not affect the lab. To silence it:
-
-```
-[email]
-allowedDomainList = example.com
-```
 
 ## 10. Snapshot log
 
