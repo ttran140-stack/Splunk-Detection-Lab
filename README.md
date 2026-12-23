@@ -12,6 +12,8 @@
 
 
 ## Project Architecture 🧱
+![Project Architecture](images\project-architecture.png)/
+
 * **Hypervisor**: VMWare Workstation Pro 17
 * **Network Configuration**: Isolated LAN segment (SOC1-network, 192.168.1.x /24) for attack simulation, with temporary NAT for installation/baseline documentation
     * **Tools**: Splunk Enterprise, Sysmon, Splunk Universal Forwarder
@@ -32,11 +34,24 @@
 
 
 ## Detection Instances 🔎
+| # | Attack | MITRE ATT&CK | Main Events | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Nmap Scan** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | 5152 | ✅ Detected |
+| 2 | **Brute Force Attack** | [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) | 4624, 4625 | 🔜 Planned |
+| 3 | **Suspicious PowerShell** | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1 | 🔜 Planned |
 
-1. Nmap Scan
 
-2. Brute Force Attack
 
-3. Suspicious Powershell
+## Skills Demonstrated 💡
+* **Splunk Exposure/Deployment**: Installed Splunk Enterprise, created indexes, set up log collection with a Universal Forwarder, and got familiarized with Splunk Enterprise Environment
+* **Windows Logging**: Enabled firewall auditing and deployed Sysmon
+* **SPL Querying**: Used `stats`, `dc`, and `where` to find real detections from raw log data.
+* **Attack Simulation**: Ran controlled, simulated scans/attacks through Kali Linux VM
+* **Threat Mapping**: Mapped attack simulations to MITRE ATT&CK
+* **Troubleshooting**: Worked through missing data, incorrect field names, low disk space, and other problems
 
-4. 
+## Lessons Learned 📝
+* **Windows doesn't log firewall activity by default.** Auditing has to be turned on via Admin PowerShell before logs can be seen.
+* **Field names must match exactly.** A wrong name shows an empty result instead of an error in Splunk, such as `Source_Address` when the data uses `SourceAddress`.
+* **Behavior is more reliable than an IP address when using Splunk Search.** An attacker can change their address, but a port scan still has to try many ports.
+* **Thresholds need tuning.** More than 20 ports works as a starting point in a small lab, but vulnerability scanners or other regular tools could trigger it on a real enterprise network. This in return could cause many false-positives
