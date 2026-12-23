@@ -23,6 +23,9 @@ This guide documents how this lab was set up to collect detection logs from Splu
 ### Kali LInux Attacker VM:
 ![Kali Linux Attacker VM](images/vmware-attackervm.png)
 
+### Network LAN Segment for both VMs:
+![LAN Segment](images/lan-segment-SOC1-network.png)
+
 
 **Network isolation:** the goal is to keep attack traffic contained, so that there is no leakage to the host machine. A VMware LAN segment is VM-to-VM only (no internet, no host access), so Splunk is used from a browser inside the Windows VM (`http://localhost:8000`).
 
@@ -42,7 +45,7 @@ The victim is intentionally weak so there is something to attack. Record exactly
 
 | Setting | Value | Why |
 |---|---|---|
-| Local user password | `A very weak password` | Brute-force target |
+| Local user password | `A very weak password` | Brute-force target | 
 | RDP | `Enabled` | Port 3389 target |
 | SMB file sharing | `Enabled` | Port 445 target |
 | Windows Firewall | `On, with rules listed below` | Must be on to generate 5157/5152 events |
@@ -66,6 +69,9 @@ Enable both:
 auditpol /set /subcategory:"Filtering Platform Connection" /success:enable /failure:enable
 auditpol /set /subcategory:"Filtering Platform Packet Drop" /success:enable /failure:enable
 ```
+
+![Windows Audit Policy Config](images/lan-segment-SOC1-network.png)
+
 * After checking the current state again, both subcategories should have a status of "Success and Failure"
 
 | Event ID | Meaning |
