@@ -2,6 +2,8 @@
 
 This guide documents how this lab was set up to collect detection logs from Splunk, and why they were set up in this way.
 
+___
+
 ## 1. Lab Environment
 
 | Item | Value |
