@@ -94,7 +94,7 @@ Ensure that the firewall is on in powershell using:
 Get-NetFirewallProfile | Select Name, Enabled
 ```
 * Output Display:
-![Windows Firewall Check](images\Windows-firewall-check.png)
+![Windows Firewall Check](images/Windows-firewall-check.png)
 ___
 
 ## 5. Sysmon
