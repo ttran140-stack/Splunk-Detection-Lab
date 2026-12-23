@@ -12,7 +12,7 @@
 
 
 ## Project Architecture 🧱
-![Project Architecture](images\project-architecture.png)/
+![Project Architecture](images/project-architecture.png)
 
 * **Hypervisor**: VMWare Workstation Pro 17
 * **Network Configuration**: Isolated LAN segment (SOC1-network, 192.168.1.x /24) for attack simulation, with temporary NAT for installation/baseline documentation
