@@ -9,7 +9,7 @@
 * **Threat Simulation**: Perform common cyber attack techniques from an attacker VM to a monitored victim VM.
 * **Detection**: Use refined SPL querying to detect valid attack logs, mapped to MITRE ATT&CK Framework.
 
-
+<br><br>
 
 ## Project Architecture 🧱
 ![Project Architecture](images/project-architecture.png)
@@ -23,24 +23,24 @@
         * **Attacker VM**: Kali Linux Machine
             * Tools: Nmap, Hydra, Metasploit\
 
-
+<br><br>
 
 ## Network Telemetry/Log Sources 🛜 
 | Log Source | Index | Purpose |
 | :--- | :--- | :--- |
 | **Sysmon** | `sysmon` | Process creation (Event ID 1), network connections (Event ID 3) |
-| **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625) and firewall/filtering platform connections (5156). |\
+| **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625) and firewall/filtering platform connections (5156). |
 
-
+<br><br>
 
 ## Detection Instances 🔎
 | # | Attack | MITRE ATT&CK | Main Events | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Nmap Scan** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | 5152 | ✅ Detected |
 | 2 | **Brute Force Attack** | [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) | 4624, 4625 | 🔜 Planned |
-| 3 | **Suspicious PowerShell** | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1 | 🔜 Planned |\
+| 3 | **Suspicious PowerShell** | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1 | 🔜 Planned |
 
-
+<br><br>
 
 ## Skills Demonstrated 💡
 * **Splunk Exposure/Deployment**: Installed Splunk Enterprise, created indexes, set up log collection with a Universal Forwarder, and got familiarized with Splunk Enterprise Environment
@@ -48,10 +48,12 @@
 * **SPL Querying**: Used `stats`, `dc`, and `where` to find real detections from raw log data.
 * **Attack Simulation**: Ran controlled, simulated scans/attacks through Kali Linux VM
 * **Threat Mapping**: Mapped attack simulations to MITRE ATT&CK
-* **Troubleshooting**: Worked through missing data, incorrect field names, low disk space, and other problems\
+* **Troubleshooting**: Worked through missing data, incorrect field names, low disk space, and other problems
+
+<br><br>
 
 ## Lessons Learned 📝
 * **Windows doesn't log firewall activity by default.** Auditing has to be turned on via Admin PowerShell before logs can be seen.
 * **Field names must match exactly.** A wrong name shows an empty result instead of an error in Splunk, such as `Source_Address` when the data uses `SourceAddress`.
 * **Behavior is more reliable than an IP address when using Splunk Search.** An attacker can change their address, but a port scan still has to try many ports.
-* **Thresholds need tuning.** More than 20 ports works as a starting point in a small lab, but vulnerability scanners or other regular tools could trigger it on a real enterprise network. This in return could cause many false-positives\
+* **Thresholds need tuning.** More than 20 ports works as a starting point in a small lab, but vulnerability scanners or other regular tools could trigger it on a real enterprise network. This in return could cause many false-positives
