@@ -15,5 +15,11 @@
 I ran an Nmap port scan from Kali Linux to my Windows 10 VM, then detected it in Splunk. The search for the detection looks for the behavior of a scan; the search looks for a single source trying for many ports on the victim machine.
 * This scan is more **reconnaissance**, for an attacker to gain a victim's network information before planning an attack
 
+<br><br>
 
+## Before Running...
+* **Firewall auditing** enabled for *Filtering Platform Connection* and *Filtering Platform Packet Drop* (see [Project Setup](setup.md) to configure.)
+* **Windows Firewall** turned on
+* Both VMs on the same **isolated LAN segment**
+* Splunk time picker set to a fixed range, not real-time
 
