@@ -39,8 +39,20 @@ sudo nmap -Pn -p 445 <Victim_IP>
 ```
 This is a SYN port scan for TCP port 445 to check if SMB can be reached even without an ICMP ping.
 
+If the last nmap SYN scan works, Search in Splunk:
+```
+index=wineventlog SourceAddress="Attacker_IP" | table _time, EventCode, SourceAddress, DestPort
+```
+A row showing at least **one DestPort with 445** confirms that end-to-end network logging functions correctly.
+
 ### Results:
 ![Pre-scan Nmap Results](../images/nmap-windowsdetection.png)
+* The first nmap ping scan shows that the ping went through successfully, with 1 IP scanned in 0.08 seconds
+* The second SYN 445 port scan shows that port 445 is open
+
+Confirm End-to-End Logging Through Splunk:
+![Pre-scan 445 SPL search](../images/splunk-search-port445.png)
+
 <br><br>
 
 ## Attack Simulation
