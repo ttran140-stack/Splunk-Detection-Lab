@@ -35,6 +35,7 @@ This runs a basic ping scan without scanning any ports to check if the victim IP
 
 <br>
 
+* **Next:**
 ```bash
 sudo nmap -Pn -p 445 <Victim_IP>
 ```
