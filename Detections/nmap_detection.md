@@ -32,6 +32,7 @@ sudo nmap -sn <Victim_IP>
 ```
 
 This runs a basic ping scan without scanning any ports to check if the victim IP address is reachable from the attacker VM.
+
 <br>
 
 ```bash
@@ -39,11 +40,14 @@ sudo nmap -Pn -p 445 <Victim_IP>
 ```
 This is a SYN port scan for TCP port 445 to check if SMB can be reached even without an ICMP ping.
 
+<br>
+
 If the last nmap SYN scan works, Search in Splunk:
 ```
 index=wineventlog SourceAddress="Attacker_IP" | table _time, EventCode, SourceAddress, DestPort
 ```
 A row showing at least **one DestPort with 445** confirms that end-to-end network logging functions correctly.
+
 <br>
 
 ### Results:
