@@ -18,8 +18,10 @@ I ran an Nmap port scan from Kali Linux to my Windows 10 VM, then detected it in
 <br><br>
 
 ## Before Running...
-* **Firewall auditing** enabled for *Filtering Platform Connection* and *Filtering Platform Packet Drop* (see [Project Setup](setup.md) to configure.)
+* **Firewall auditing** enabled for **Filtering Platform Connection** and **Filtering Platform Packet Drop** (see [Project Setup](setup.md), part 4 to configure.)
 * **Windows Firewall** turned on
-* Both VMs on the same **isolated LAN segment**
-* Splunk time picker set to a fixed range, not real-time
+* **LAN Segment** is chosen for both VMs
+* Splunk time range picker set to the **last 15 minutes**, and not real-time
+
+## Attack Simulation
 
