@@ -40,7 +40,7 @@ sudo nmap -Pn -p 445 <WINDOWS_IP>
 This is a SYN port scan for TCP port 445 to check if SMB can be reached even without an ICMP ping.
 
 ### Results:
-![Pre-scan Nmap Results](images/nmap-windowsdetection.png)
+![Pre-scan Nmap Results](../images/nmap-windowsdetection.png)
 <br><br>
 
 ## Attack Simulation

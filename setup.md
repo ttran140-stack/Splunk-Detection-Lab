@@ -117,7 +117,7 @@ Get-Service Sysmon64
 Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 5
 ```
 * Outputs should return that Sysmon is running, and show that logs are being recorded:
-![Verify that Sysmon is working](Splunk-Detection-Lab\images\sysmon-verification.png)
+![Verify that Sysmon is working](images/sysmon-verification.png)
 
 
 Event Viewer path: **Applications and Services Logs → Microsoft → Windows → Sysmon → Operational**.
