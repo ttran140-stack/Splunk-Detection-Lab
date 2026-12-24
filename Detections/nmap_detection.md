@@ -51,6 +51,7 @@ A row showing at least **one DestPort with 445** confirms that end-to-end networ
 * The first nmap ping scan shows that the ping went through successfully, with 1 IP scanned in 0.08 seconds
 * The second SYN 445 port scan shows that port 445 is open
 <br>
+
 Confirm End-to-End Logging Through Splunk:
 ![Pre-scan 445 SPL search](../images/splunk-search-port445.png)
 
