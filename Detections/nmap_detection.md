@@ -68,6 +68,7 @@ A row showing at least **one DestPort with 445** confirms that end-to-end networ
 ```bash
 sudo nmap -n -Pn -sS <Victim_IP>
 ```
+* This script runs a no-DNS and no-ping SYN scan for 1,000 of the most common ports, seeking for open ports
 
 | Script | What it does |
 | :--- | :--- |
@@ -78,3 +79,48 @@ sudo nmap -n -Pn -sS <Victim_IP>
 
 ### Results:
 ![Final Nmap Scan](../images/actual-nmap-scan.png)
+* Open Ports:
+    * 135/tcp → Remote Procedure Call
+    * 139/tcp → NetBIOS Session Service
+    * 445/tcp → HyperText Transfer Protocol Secure
+    * 3389/tcp → Remote Desktop Protocol
+    * 8000/tcp → HTTP Alternate
+
+<br><br>
+
+# Detection
+```spl
+index=wineventlog EventCode=5152
+| stats dc(DestPort) as ports_tried by SourceAddress
+| where ports_tried > 20
+```
+| Script | Purpose |
+| :--- | :--- |
+| `index=wineventlog EventCode=5152` | Captures traffic that Windows Firewall dropped|
+| `stats dc(DestPort) as ports_tried by SourceAddress` | Counts **each different** port each IP source tried, but failed|
+| `where ports_tried > 20` | Filters sources (IPs) that have 20+ attempted, but failed distinct port scans |
+
+<br>
+
+### Results:
+![Splunk Nmap Detection](../images/spl-detection-search-nmap.png)
+* Returns Kali Linux (Attacker) VM IP address (192.168.20.12) with 995 counted failed port scans
+
+<br><br>
+
+## Investigation:
+Now that there's a suspicious IP source, the next issue is finding out what traffic Windows Firewall let through.
+
+```spl
+index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
+| stats count by DestPort
+```
+| Script | Purpose |
+| :--- | :--- |
+| `index=wineventlog EventCode=5156` | Captures traffic with allowed connections|
+| `SourceAddress="<Suspect_IP>` | Filters to capture traffic only from a specific suspected IP |
+| `stats count by DestPort` | Lists distinct ports (DestPort) that the source connected to, and amount of times the IP connected to it (count) |
+
+### Result:
+![Splunk Search for Successful Port Scans](../images/nmap-detection-spl.png)
+
