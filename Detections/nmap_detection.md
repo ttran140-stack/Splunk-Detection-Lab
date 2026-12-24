@@ -23,5 +23,28 @@ I ran an Nmap port scan from Kali Linux to my Windows 10 VM, then detected it in
 * **LAN Segment** is chosen for both VMs
 * Splunk time range picker set to the **last 15 minutes**, and not real-time
 
-## Attack Simulation
+<br><br>
 
+## Pre-Scan Measures
+* Ensure that nmap actually reaches the victim machine:
+```bash
+sudo nmap -sn <WINDOWS_IP>
+```
+
+This runs a basic ping scan without scanning any ports to check if the victim IP address is reachable from the attacker VM.
+<br>
+
+```bash
+sudo nmap -Pn -p 445 <WINDOWS_IP>
+```
+This is a SYN port scan for TCP port 445 to check if SMB can be reached even without an ICMP ping.
+
+Results:
+![Pre-scan Nmap Results](images\nmap-windowsdetection.png)
+<br><br>
+
+## Attack Simulation
+* Actual Scan From Kali Linux VM to Windows VM:
+```bash
+sudo nmap -n -Pn -sS <WINDOWS_IP>
+```
