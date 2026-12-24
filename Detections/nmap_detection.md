@@ -13,4 +13,7 @@
 
 ## Summary
 I ran an Nmap port scan from Kali Linux to my Windows 10 VM, then detected it in Splunk. The search for the detection looks for the behavior of a scan; the search looks for a single source trying for many ports on the victim machine.
+* This scan is more **reconnaissance**, for an attacker to gain a victim's network information before planning an attack
+
+
 
