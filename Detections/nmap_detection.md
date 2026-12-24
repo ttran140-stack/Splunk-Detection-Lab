@@ -68,3 +68,13 @@ A row showing at least **one DestPort with 445** confirms that end-to-end networ
 ```bash
 sudo nmap -n -Pn -sS <Victim_IP>
 ```
+
+| Script | What it does |
+| :--- | :--- |
+| `-n` |  Turns off DNS name lookups for IPs, to make scan faster |
+| `-Pn` | Perform the scan, even if there's no answer for ping |
+| `-sS` | SYN scan; develop a connection to all ports without completing the full 3-Way TCP handshake |
+* Since there's no `-p`, it scans the 1,000 most common ports
+
+### Results:
+![Final Nmap Scan](../images/actual-nmap-scan.png)
