@@ -26,7 +26,7 @@ I ran an Nmap port scan from Kali Linux to my Windows 10 VM, then detected it in
 <br><br>
 
 ## Pre-Scan Measures
-* Ensure that nmap actually reaches the victim machine:
+* **Ensure that nmap actually reaches the victim machine:** 
 ```bash
 sudo nmap -sn <Victim_IP>
 ```
@@ -42,7 +42,7 @@ This is a SYN port scan for TCP port 445 to check if SMB can be reached even wit
 
 <br>
 
-If the last nmap SYN scan works, Search in Splunk:
+* **If the last nmap SYN scan works, Search in Splunk:**
 ```
 index=wineventlog SourceAddress="Attacker_IP" | table _time, EventCode, SourceAddress, DestPort
 ```
@@ -57,7 +57,7 @@ A row showing at least **one DestPort with 445** confirms that end-to-end networ
 
 <br>
 
-Confirm End-to-End Logging Through Splunk:
+**Confirm End-to-End Logging Through Splunk:**
 ![Pre-scan 445 SPL search](../images/splunk-search-port445.png)
 
 <br><br>
