@@ -191,7 +191,7 @@ The forwarder is a lightweight agent that reads logs and sends them to Splunk En
 
 | # | Check | Command / search | Pass |
 |---|---|---|---|
-| 1 | Connectivity | `ping <windows-ip>` from Kali | Replies, or `nmap -Pn` shows host up |
+| 1 | Connectivity | `ping <Windows_IP>` from Kali | Replies, or `nmap -Pn` shows host up |
 | 2 | Disk space | `Get-PSDrive C` in PowerShell | 5 GB+ free |
 | 3 | Splunk running | `cd Program Files/Splunk/bin/splunk.exe status` in CMD | `splunkd is running` |
 | 4 | Indexes exist | `\| eventcount summarize=false index=* \| dedup index \| table index` in Splunk Search | `wineventlog`, `sysmon` listed |

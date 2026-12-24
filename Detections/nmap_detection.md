@@ -6,8 +6,8 @@
 | :--- | :--- |
 | **MITRE ATT&CK** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) |
 | **Tactic** | Discovery |
-| **Attacker** | Kali Linux VM (`<KALI_IP>`) |
-| **Target** | Windows 10 VM (`<WINDOWS_IP>`) |
+| **Attacker** | Kali Linux VM (`<Attacker_IP>`) |
+| **Target** | Windows 10 VM (`<Victim_IP>`) |
 | **Log Source** | Windows Security Log, `index=wineventlog` |
 | **Main Event** | 5152 (packet dropped by Windows Firewall) |
 
@@ -28,14 +28,14 @@ I ran an Nmap port scan from Kali Linux to my Windows 10 VM, then detected it in
 ## Pre-Scan Measures
 * Ensure that nmap actually reaches the victim machine:
 ```bash
-sudo nmap -sn <WINDOWS_IP>
+sudo nmap -sn <Victim_IP>
 ```
 
 This runs a basic ping scan without scanning any ports to check if the victim IP address is reachable from the attacker VM.
 <br>
 
 ```bash
-sudo nmap -Pn -p 445 <WINDOWS_IP>
+sudo nmap -Pn -p 445 <Victim_IP>
 ```
 This is a SYN port scan for TCP port 445 to check if SMB can be reached even without an ICMP ping.
 
@@ -46,5 +46,5 @@ This is a SYN port scan for TCP port 445 to check if SMB can be reached even wit
 ## Attack Simulation
 * Actual Scan From Kali Linux VM to Windows VM:
 ```bash
-sudo nmap -n -Pn -sS <WINDOWS_IP>
+sudo nmap -n -Pn -sS <Victim_IP>
 ```
