@@ -4,7 +4,7 @@
 
 | Category | Value |
 | :--- | :--- |
-| **MITRE ATT&CK** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) |
+| **MITRE ATT&CK** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) & [T1595: Active Scanning](https://attack.mitre.org/techniques/T1595/)|
 | **Tactic** | Discovery |
 | **Attacker** | Kali Linux VM (`<Attacker_IP>`) |
 | **Target** | Windows 10 VM (`<Victim_IP>`) |
@@ -133,10 +133,10 @@ index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 <br><br>
 
 ## Analyst Assessment 
-* **Who:** User trant
+* **Who:** User "**trant**"
 * **What happened:** A host within the lab scanned user trant's machine for 1,000 ports within a small amount of time, finding 5 that were open.
-* **When**: Detected `1:25:00  December 23` UTC
-* **Severity:** Medium: System not compromised, but a reconnaissance means an upcoming attack.
+* **When**: Detected `1:25:00  December 23 2026` UTC
+* **Severity:** Medium: System not compromised, but a reconnaissance suggest an upcoming attack.
 * **Verdict:** True positive: since attack was simulated for project purposes
 
 <br><br>
@@ -144,7 +144,7 @@ index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 ## Next Steps
 * Confirm if the source IP is an authorized scanner (not a false positive)
 * Investigate if the source IP has done anything else, such as checking for a **brute force attack** 
-    *Contain the source, and isolate trant's machine if the source has access to trant's machine
+    * Contain the source, and isolate trant's machine if the source has access to trant's machine
 * Block open ports that don't need to be open
 * Block the source if it's not authorized
 
@@ -154,11 +154,11 @@ index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 * **Vulnerability scanners and monitoring tools** 
     * These useful tools can look exactly like an unauthorized scan which can result in false positives. List of authorized scanners need to be gone over when detecting scans.
 * **Filtering based on > 20 ports** 
-    *For a small lab, this works. Tuning would be required for a real enterprise network.
+    * For a small lab, this works. Tuning would be required for a real enterprise network.
 * **A slow Nmap Scan can avoid detection** 
-    *The search only counts ports inside a 15 minute time-frame. Time frame has to be extended.
+    * The search only counts ports inside a 15 minute time-frame. Time frame has to be extended.
 * **Sysmon logs are not enough** 
-    *Sysmon ties network events to processes which means dropped probes are not recorded. Searches using Windows Event Logs index (`wineventlog`) can detect dropped probes (Event ID 5157/5152)
+    * Sysmon ties network events to processes which means dropped probes are not recorded. Searches using Windows Event Logs index (`wineventlog`) can detect dropped probes (Event ID 5157/5152)
 
 <br><br>
 
