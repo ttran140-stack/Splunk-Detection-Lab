@@ -36,7 +36,7 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 
 ## Attack Simulation
 
-**First create a list of guessed password in a .txt file in Kali Linux:**
+### First create a list of guessed password in a .txt file in Kali Linux:
 ```
 cd ~
 nano passwords.txt
@@ -46,7 +46,7 @@ nano passwords.txt
 
 <br>
 
-**Confirm that RDP is reachable to Windows VM:**
+### Confirm that RDP is reachable to Windows VM:
 ```bash
 nmap -n -p 3389 <WINDOWS_IP>
 ```
@@ -54,7 +54,7 @@ nmap -n -p 3389 <WINDOWS_IP>
 
 <br>
 
-**Run the Hydra Command to test password list against the actual test account credentials:**
+### Run the Hydra Command to test password list against the actual test account credentials:
 ```bash
 hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 ```
@@ -70,7 +70,7 @@ hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 
 <br>
 
-### Results:
+**Results:**
 ![Hydra Command Results](../images/hydra_bruteforce.png)
 * This shows that the host with an IP of `192.168.20.13` and an account name of `test` is confirmed to have `testaccount9` as the password.
 
@@ -79,20 +79,20 @@ hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 ## Detection
 
 
-**In Splunk:**
+### In Splunk:
 ```
 index=wineventlog EventCode=4625
 | stats count by IpAddress
 ```
 * This search counts failed logins by each distinct IP Address that attempts to login
-### Result:
+**Result:**
 ![Hydra Command Results](../images/bruteforce_search1.png)
 * In this instance, only 1 IP (Kali Linux VM) `192.168.20.12`, is detected to have 5 failed logins
     * Real brute force attacks would have dozens to hundreds of failed logins, not just a couple
 
 <br>
 
-**Search to Reveal Only Brute Force Attacks:**
+### Search to Reveal Only Brute Force Attacks:
 ```spl
 index=wineventlog EventCode=4625
 | stats count by IpAddress, TargetUserName
@@ -105,7 +105,10 @@ index=wineventlog EventCode=4625
 | `index=wineventlog EventCode=4625` | Filters traffic to only failed logins |
 | `stats count by IpAddress, TargetUserName` | Counts login failures by distinct source and account |
 | `where count > 5` | Only retains sources that have 5 failed logins or   |
-### Result:
+
+<br>
+
+**Result:**
 ![Failed Login Detection](../images/bruteforce_search2.png)
 * Again, this search detects only 1 IP Address (Kali Linux VM) 192.168.20.12, that targets user `trant` and failed to login to the user account 5 times.
     * Due to the context of the lab, the threshold is more than 5. For real SOC environments, the threshold would likely to be much higher than 5
