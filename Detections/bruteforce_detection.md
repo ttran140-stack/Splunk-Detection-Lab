@@ -24,6 +24,10 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 * **Logon Auditing is On** to ensure that logs for failed/successful logins will be recorded (should be *Success and Failure*)
     * Should be automatically on
 
+<br>
+
+![Add 'test' to RD localgrop/ensuring Logon Auditing is On](../images/add_rdp_localgroup.png)
+
 <br><br>
 
 ## Attack Simulation
@@ -35,5 +39,10 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 cd ~
 nano passwords.txt
 ```
-![Guessed Passwords List](../images/splunk-search-port445.png)
+![Guessed Passwords List](../images/kali_txt_passwords.png)
+* And then `Ctrl+X`, then `Y` (yes), then `Enter` **to save**
+
+<br>
+
+
 
