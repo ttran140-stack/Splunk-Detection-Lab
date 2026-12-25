@@ -88,7 +88,8 @@ sudo nmap -n -Pn -sS <Victim_IP>
 
 <br><br>
 
-# Detection
+## Detection
+**In Splunk:**
 ```spl
 index=wineventlog EventCode=5152
 | stats dc(DestPort) as ports_tried by SourceAddress
@@ -96,8 +97,8 @@ index=wineventlog EventCode=5152
 ```
 | Script | Purpose |
 | :--- | :--- |
-| `index=wineventlog EventCode=5152` | Captures traffic that Windows Firewall dropped|
-| `stats dc(DestPort) as ports_tried by SourceAddress` | Counts **each different** port each IP source tried, but failed|
+| `index=wineventlog EventCode=5152` | Captures traffic that Windows Firewall **dropped**|
+| `stats dc(DestPort) as ports_tried by SourceAddress` | Counts **each distinct** port each IP source tried, but failed|
 | `where ports_tried > 20` | Filters sources (IPs) that have 20+ attempted, but failed distinct port scans |
 
 <br>
@@ -111,16 +112,57 @@ index=wineventlog EventCode=5152
 ## Investigation:
 Now that there's a suspicious IP source, the next issue is finding out what traffic Windows Firewall let through.
 
+<br>
+
+* In Splunk:
 ```spl
 index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 | stats count by DestPort
 ```
 | Script | Purpose |
 | :--- | :--- |
-| `index=wineventlog EventCode=5156` | Captures traffic with allowed connections|
+| `index=wineventlog EventCode=5156` | Captures traffic with **allowed connections**|
 | `SourceAddress="<Suspect_IP>` | Filters to capture traffic only from a specific suspected IP |
 | `stats count by DestPort` | Lists distinct ports (DestPort) that the source connected to, and amount of times the IP connected to it (count) |
 
 ### Result:
 ![Splunk Search for Successful Port Scans](../images/nmap-detection-spl.png)
+* Shows that there were 5 distinct ports that were allowed connection coming from the suspect IP (192.169.20.12)
+    *Are exactly the same port numbers as the **open ports** shown in the nmap scan results
 
+<br><br>
+
+## Analyst Assessment 
+* **Who:** User trant
+* **What happened:** A host within the lab scanned user trant's machine for 1,000 ports within a small amount of time, finding 5 that were open.
+* **When**: Detected `1:25:00  December 23` UTC
+* **Severity:** Medium: System not compromised, but a reconnaissance means an upcoming attack.
+* **Verdict:** True positive: since attack was simulated for project purposes
+
+<br><br>
+
+## Next Steps
+* Confirm if the source IP is an authorized scanner (not a false positive)
+* Investigate if the source IP has done anything else, such as checking for a **brute force attack** 
+    *Contain the source, and isolate trant's machine if the source has access to trant's machine
+* Block open ports that don't need to be open
+* Block the source if it's not authorized
+
+<br><br>
+
+## Limitations/False Positives
+* **Vulnerability scanners and monitoring tools** 
+    * These useful tools can look exactly like an unauthorized scan which can result in false positives. List of authorized scanners need to be gone over when detecting scans.
+* **Filtering based on > 20 ports** 
+    *For a small lab, this works. Tuning would be required for a real enterprise network.
+* **A slow Nmap Scan can avoid detection** 
+    *The search only counts ports inside a 15 minute time-frame. Time frame has to be extended.
+* **Sysmon logs are not enough** 
+    *Sysmon ties network events to processes which means dropped probes are not recorded. Searches using Windows Event Logs index (`wineventlog`) can detect dropped probes (Event ID 5157/5152)
+
+<br><br>
+
+## Lessons Learned
+* Field names in SPL searches must match the raw data. Ex: "SourceAddress"
+* Use effective behavioral searches for specific attacks
+* More tuning for more searches is necessary for real enterprise networks
