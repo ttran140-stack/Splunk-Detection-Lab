@@ -77,20 +77,39 @@ hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 <br><br>
 
 ## Detection
+
+
 **In Splunk:**
+```
+index=wineventlog EventCode=4625
+| stats count by IpAddress
+```
+* This search counts failed logins by each distinct IP Address that attempts to login
+### Result:
+![Hydra Command Results](../images\bruteforce_search1.png)
+* In this instance, only 1 IP (Kali Linux VM) `192.168.20.12`, is detected to have 5 failed logins
+    * Real brute force attacks would have dozens to hundreds of failed logins, not just a couple
+
+<br>
+
+**Search to Reveal Only Brute Force Attacks:**
 ```spl
 index=wineventlog EventCode=4625
 | stats count by IpAddress, TargetUserName
 | where count > 5
 ```
-* Counts failed login attempts based on IP Address
+* Counts failed login attempts based on IP Address and the UserName that's targetted (`trant`).
 
 | Line | What it does |
 | :--- | :--- |
 | `index=wineventlog EventCode=4625` | Filters traffic to only failed logins |
 | `stats count by IpAddress, TargetUserName` | Counts login failures by distinct source and account |
 | `where count > 5` | Only retains sources that have 5 failed logins or   |
-
+### Result:
 ![Failed Login Detection](../images/bruteforce_search2.png)
+* Again, this search detects only 1 IP Address (Kali Linux VM) 192.168.20.12, that targets user `trant` and failed to login to the user account 5 times.
+    * Due to the context of the lab, the threshold is more than 5. For real SOC environments, the threshold would likely to be much higher than 5
+
+
 
 
