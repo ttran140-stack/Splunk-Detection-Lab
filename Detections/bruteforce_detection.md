@@ -78,7 +78,7 @@ hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 <br><br>
 
 ## Detection
-
+* Time Range Picker in all of these Splunk Searches are set to **In the past 15 minutes**
 
 ### In Splunk:
 ```
@@ -87,8 +87,8 @@ index=wineventlog EventCode=4625
 ```
 * This search counts failed logins by each distinct IP Address that attempts to login
 **Result:**
-![Hydra Command Results](../images/bruteforce_search1.png)
-* In this instance, only 1 IP (Kali Linux VM) `192.168.20.12`, is detected to have 5 failed logins
+![Failed Logins by IP Analysis](../images/bruteforce_search1.png)
+* In this instance, only **1 IP Address** (Kali Linux VM) `192.168.20.12`, is detected to have **5 failed logins**
     * Real brute force attacks would have dozens to hundreds of failed logins, not just a couple
 
 <br>
@@ -111,9 +111,66 @@ index=wineventlog EventCode=4625
 
 **Result:**
 ![Failed Login Detection](../images/bruteforce_search2.png)
-* Again, this search detects only 1 IP Address (Kali Linux VM) 192.168.20.12, that targets user `trant` and failed to login to the user account 5 times.
+* Again, this search detects only **1 IP Address** (Kali Linux VM) 192.168.20.12, that **targets user `trant`** and **failed to login 5 times**.
     * Due to the context of the lab, the threshold is more than 5. For real SOC environments, the threshold would likely to be much higher than 5
 
+<br><br>
 
+## Investigation
+* Confirm if this brute force attack **succeeded or not**
 
+<br>
 
+### In Splunk:
+```spl
+index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
+| stats count(eval(EventCode=4625)) as failures, count(eval(EventCode=4624)) as successes by IpAddress, TargetUserName
+```
+
+| Line | What it does |
+| :--- | :--- |
+| `index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<Suspect_IP>` | Filters traffic to failed (4625) or successful (4624) logins by the suspect IP |
+| `stats count(eval(EventCode=4625)) as failures, count(eval(EventCode=4624)) as successes by IpAddress, TargetUserName` | Counts failed logins by the suspect IP, and name the column '`failures`'. Do the same for successful logins, named '`successes`' |
+* `eval()` is used to be able to run 2 different searches (`failures`/`successes`) at the same time, without having to run another search or tune a complex search
+
+<br>
+
+**Result:**
+[Bruteforce Success Investigation](../images/bruteforce_search3.png)
+* This search displays that **1 IP Address** (Kali Linux VM) `192.168.20.12`, detected to have **5 failed logins** with **1 successful login**
+
+<br><br>
+
+## Analyst Assessment
+* **Who:** User `trant`
+* **What happened:** A single source attempted 5 failed logins to user account `trant` before successfully logging in, which exhibits a brute force login.
+* **When**: `17:46:25  2026-12-23` UTC
+* **Severity:** High: Account with priveleges is potentially compromised since there is a successful login.
+    * If there's no successful login, Severity is Medium
+* **Verdict:** True positive: Since attack was simulated for project purposes
+
+<br><br>
+
+## Next Steps
+* If the account is compromised, disable it. If not, then reset to a strong password.
+* Block the suspectedsource IP
+* End active sessions on the compromised account
+* Check if there was any damage done on the user account after successful login, and perform forensics to preserve digital evidence
+* Use policies/implementations of stronger passwords, MFA, RDP restrictions, and account lockout to harden access to user accounts
+
+<br><br>
+
+## Limitations/False Positives
+* **Attacker Using Many Different Source IPs**
+    * Hides the actual source of the attack, which can prevents mitigation
+* **Password Spraying**
+    * The second search in detections to *only reveal brute force attacks* has a threshold of above 5 failed logins. Password spraying can avoid this search.
+* **Low-and-Slow Brute Force Attack**
+    * Slower guessing can go over the "in the past 15 minutes" time range for searches, which stays under failed login count threshold (missed detection)
+* **Saved and outdated automatic password attempts**
+    * Some automated software/background sessions may attempt to login using old saved passwords which can result in back to back login failures.
+
+<br><br>
+
+## Lessons Learned
+* 

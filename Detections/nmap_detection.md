@@ -89,6 +89,8 @@ sudo nmap -n -Pn -sS <Victim_IP>
 <br><br>
 
 ## Detection
+* Time Range Picker in all of these Splunk Searches are set to **In the past 15 minutes**
+
 **In Splunk:**
 ```spl
 index=wineventlog EventCode=5152
@@ -135,7 +137,7 @@ index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 ## Analyst Assessment 
 * **Who:** User "**trant**"
 * **What happened:** A host within the lab scanned user trant's machine for 1,000 ports within a small amount of time, finding 5 that were open.
-* **When**: Detected `1:25:00  December 23 2026` UTC
+* **When**: `01:15:18   2026/12-2026` UTC
 * **Severity:** Medium: System not compromised, but a reconnaissance suggest an upcoming attack.
 * **Verdict:** True positive: since attack was simulated for project purposes
 
