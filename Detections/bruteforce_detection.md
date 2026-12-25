@@ -21,7 +21,7 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 
 ## Before Running...
 * **Make a test account to brute force** (in this case user `test` with password `testaccount9`)
-![Add 'test' account](../images/show_new_localacc.png)
+<img src="../images/show_new_localacc.png" alt="Splunk Search Results" width="510" length="396">
 * **Ensure RDP is enabled** while also making sure the test account is also on Remote Desktop Users localgroup
 * **Logon Auditing is On** to ensure that logs for failed/successful logins will be recorded (should be *Success and Failure*)
     * Should be automatically on
