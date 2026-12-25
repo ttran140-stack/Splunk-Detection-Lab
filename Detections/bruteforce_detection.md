@@ -136,7 +136,7 @@ index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
 <br>
 
 **Result:**
-[Bruteforce Success Investigation](../images/bruteforce_search3.png)
+![Bruteforce Success Investigation](../images/bruteforce_search3.png)
 * This search displays that **1 IP Address** (Kali Linux VM) `192.168.20.12`, detected to have **5 failed logins** with **1 successful login**
 
 <br><br>
