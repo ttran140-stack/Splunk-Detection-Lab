@@ -71,7 +71,7 @@ hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 <br>
 
 ### Results:
-![Hydra Command Results](../images\hydra_bruteforce.png)
+![Hydra Command Results](../images/hydra_bruteforce.png)
 * This shows that the host with an IP of `192.168.20.13` and an account name of `test` is confirmed to have `testaccount9` as the password.
 
 <br><br>
@@ -86,7 +86,7 @@ index=wineventlog EventCode=4625
 ```
 * This search counts failed logins by each distinct IP Address that attempts to login
 ### Result:
-![Hydra Command Results](../images\bruteforce_search1.png)
+![Hydra Command Results](../images/bruteforce_search1.png)
 * In this instance, only 1 IP (Kali Linux VM) `192.168.20.12`, is detected to have 5 failed logins
     * Real brute force attacks would have dozens to hundreds of failed logins, not just a couple
 
