@@ -76,5 +76,20 @@ hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 
 <br><br>
 
+## Detection
+**In Splunk:**
+```spl
+index=wineventlog EventCode=4625
+| stats count by IpAddress, TargetUserName
+| where count > 5
+```
+* Counts failed login attempts based on IP Address
+ Line | What it does |
+| :--- | :--- |
+| `index=wineventlog EventCode=4625` | Filters traffic to only failed logins |
+| `stats count by IpAddress, TargetUserName` | Counts login failures by distinct source and account |
+| `where count > 5` | Only retains sources that have 5 failed logins or   |
+
+![Failed Login Detection](../images/bruteforce_search1.png)
 
 
