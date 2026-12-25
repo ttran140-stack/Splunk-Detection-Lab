@@ -11,3 +11,29 @@
 | **Log Source** | Windows Security Log, `index=wineventlog` |
 | **Main Events** | ID 4625 (Failed Login), ID 4624 (Successful Login) |
 
+<br><br>
+
+## Summary
+Used Hydra to guess password of a test account over **Remote Desktop** using a list of suspected passwords, then detected multiple failed logins (ID 4625) in Splunk
+* Hydra **only guesses passwords** to find valid credentials. If found, then it can be used to login to the account using other methods
+
+<br><br>
+
+## Before Running...
+* **Ensure RDP is enabled** while also making sure the test account is also on Remote Desktop Users localgroup
+* **Logon Auditing is On** to ensure that logs for failed/successful logins will be recorded (should be *Success and Failure*)
+    * Should be automatically on
+
+<br><br>
+
+## Attack Simulation
+
+<br>
+
+**First create a list of guessed password in a .txt file in Kali Linux:**
+```
+cd ~
+nano passwords.txt
+```
+![Guessed Passwords List](../images/splunk-search-port445.png)
+
