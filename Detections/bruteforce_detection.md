@@ -173,4 +173,7 @@ index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
 <br><br>
 
 ## Lessons Learned
-* 
+* Threshold of searches depends on the environment, and real SOC environments most likely need further tuning
+* More sophisticated brute force attacks will most likely use different IP addresses, which creates more difficulty blocking the source IP.
+* Always check if there was a success after detecting a likely brute force attack
+* Expand time frame search window to search for low-and-slow brute force attacks
