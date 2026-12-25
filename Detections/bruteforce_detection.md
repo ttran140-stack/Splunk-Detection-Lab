@@ -91,6 +91,6 @@ index=wineventlog EventCode=4625
 | `stats count by IpAddress, TargetUserName` | Counts login failures by distinct source and account |
 | `where count > 5` | Only retains sources that have 5 failed logins or   |
 
-![Failed Login Detection](../images/bruteforce_search1.png)
+![Failed Login Detection](../images/bruteforce_search2.png)
 
 
