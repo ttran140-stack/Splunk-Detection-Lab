@@ -5,11 +5,11 @@
 | Category | Value |
 | :--- | :--- |
 | **MITRE ATT&CK** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) & [T1595: Active Scanning](https://attack.mitre.org/techniques/T1595/)|
-| **Tactic** | Discovery |
-| **Attacker** | Kali Linux VM (`<Attacker_IP>`) |
-| **Target** | Windows 10 VM (`<Victim_IP>`) |
+| **Tactic** | Discovery/Reconnaissance |
+| **Attacker** | Kali Linux VM (`192.168.20.12`) |
+| **Target** | Windows 10 VM (`<192.168.20.13>`) |
 | **Log Source** | Windows Security Log, `index=wineventlog` |
-| **Main Event** | 5152 (packet dropped by Windows Firewall) |
+| **Main Event** | ID 5152 (packet dropped by Windows Firewall) |
 
 ## Summary
 I ran an Nmap port scan from Kali Linux to my Windows 10 VM, then detected it in Splunk. The search for the detection looks for the behavior of a scan; the search looks for a single source trying for many ports on the victim machine.
