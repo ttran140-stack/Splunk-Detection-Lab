@@ -22,6 +22,8 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 ## Before Running...
 * **Make a test account to brute force** (in this case user `test` with password `testaccount9`)
 <img src="../images/show_new_localacc.png" alt="Splunk Search Results" width="510" length="396">
+<br>
+
 * **Ensure RDP is enabled** while also making sure the test account is also on Remote Desktop Users localgroup
 * **Logon Auditing is On** to ensure that logs for failed/successful logins will be recorded (should be *Success and Failure*)
     * Should be automatically on
@@ -56,11 +58,23 @@ nmap -n -p 3389 <WINDOWS_IP>
 ```bash
 hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
 ```
-* This goes through all of the passwords in the list, and will **show in green** if the right password is guessed.
+* This goes through all of the passwords in the list of the .txt file, and will **show in green** if the right password is guessed.
+
+| Script | What it does |
+| :--- | :--- |
+| `-t 4` | Lowers attempts at a time to 4, to prevent RDP connection drops |
+| `-V` | Shows each attempt as it runs |
+| `-l` | Attempted username |
+| `-P` | The password list .txt file |
+| `rdp://<Victim_IP>` | Targets RDP on a host's IP |
 
 <br>
 
 ### Results:
 ![Hydra Command Results](../images/hydra_bruteforce.png)
-* This shows that the host 192
+* This shows that the host with an IP of `192.168.20.13` and an account name of `test` is confirmed to have `testaccount9` as the password.
+
+<br><br>
+
+
 
