@@ -20,6 +20,8 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 <br><br>
 
 ## Before Running...
+* **Make a test account to brute force** (in this case user `test` with password `testaccount9`)
+![Add 'test' account](../images/show_new_localacc.png)
 * **Ensure RDP is enabled** while also making sure the test account is also on Remote Desktop Users localgroup
 * **Logon Auditing is On** to ensure that logs for failed/successful logins will be recorded (should be *Success and Failure*)
     * Should be automatically on
@@ -32,17 +34,33 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 
 ## Attack Simulation
 
-<br>
-
 **First create a list of guessed password in a .txt file in Kali Linux:**
 ```
 cd ~
 nano passwords.txt
 ```
 ![Guessed Passwords List](../images/kali_txt_passwords.png)
-* And then `Ctrl+X`, then `Y` (yes), then `Enter` **to save**
+* And then `Ctrl+X`, then `Y` (yes), then `Enter` to **save**
 
 <br>
 
+**Confirm that RDP is reachable to Windows VM:**
+```bash
+nmap -n -p 3389 <WINDOWS_IP>
+```
+* Should show that port 3389 is **open**
 
+<br>
+
+**Run the Hydra Command to test password list against the actual test account credentials:**
+```bash
+hydra -t 4 -V -l <Target_Account_Name> -P ~/passwords.txt rdp://<Victim_IP>
+```
+* This goes through all of the passwords in the list, and will **show in green** if the right password is guessed.
+
+<br>
+
+### Results:
+![Hydra Command Results](../images/hydra_bruteforce.png)
+* This shows that the host 192
 
