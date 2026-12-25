@@ -84,7 +84,8 @@ index=wineventlog EventCode=4625
 | where count > 5
 ```
 * Counts failed login attempts based on IP Address
- Line | What it does |
+
+| Line | What it does |
 | :--- | :--- |
 | `index=wineventlog EventCode=4625` | Filters traffic to only failed logins |
 | `stats count by IpAddress, TargetUserName` | Counts login failures by distinct source and account |
