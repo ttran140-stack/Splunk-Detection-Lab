@@ -2,7 +2,7 @@
 # Nmap Scan Detection
 <br>
 
-| Category | Value |
+| Category | Details |
 | :--- | :--- |
 | **MITRE ATT&CK** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) & [T1595: Active Scanning](https://attack.mitre.org/techniques/T1595/)|
 | **Tactic** | Discovery/Reconnaissance |

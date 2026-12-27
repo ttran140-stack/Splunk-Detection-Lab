@@ -2,7 +2,7 @@
 
 <br>
 
-| Category | Value |
+| Category | Details |
 | :--- | :--- |
 | **MITRE ATT&CK** | [T1110.001: Brute Force, Password Guessing](https://attack.mitre.org/techniques/T1110/001/) |
 | **Tactic** | Credential Access |
