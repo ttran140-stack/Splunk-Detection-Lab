@@ -185,6 +185,10 @@ The forwarder is a lightweight agent that reads logs and sends them to Splunk En
 | Install path | `C:\Program Files\SplunkUniversalForwarder` |
 | Receiving port on Splunk Enterprise | `9997` (Settings → Forwarding and receiving → Configure receiving) |
 
+<br>
+
+Confirm that the file **`inputs.conf`** is exactly the same as the ****
+
 <br><br>
 
 ## 7. Verification checklist
