@@ -4,7 +4,7 @@
 
 <br><br>
 
-## 1. Splunk Indexes Page was blank
+## 1. Splunk Indexes Page was blank 📋
 
 | **Symptom:** | In Splunk: Settings → Indexes loaded an empty page with 404 Error on it. |
 | **Diagnosis:** | In Splunk: Settings → Indexes loaded an empty page with 404 Error on it. Browser console (`F12`) showed `TypeError: Object.hasOwn is not a function`. |
@@ -13,7 +13,7 @@
 
 <br>
 
-## 2. Low Disk Space in Windows 10 VM
+## 2. Low Disk Space in Windows 10 VM 💾
 
 | **Symptom:** | Splunk paused indexing, which prevented searches from being carried out. |
 | **Cause:** | There was only 2.8GB of storage left on `dir` in file directory. This is below Splunk's `minFreeSpace` limit, which is a safety buffer which causes Splunk to pause indexing/searching. |
@@ -21,7 +21,7 @@
 
 <br>
 
-## 3. `inputs.conf` Errors with Windows Event and Sysmon Logs
+## 3. `inputs.conf` Errors with Windows Event and Sysmon Logs 📁
 
 | **Symptom:** | Splunk searches from Windows Event logs weren't being sent to `wineventlog` index. Searches also weren't picking up any traffic/events from Sysmon logs |
 | **Diagnosis:** | Within `inputs.conf`, there was no `index=` lines, and there wasn't a Sysmon stanza |
