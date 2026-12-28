@@ -126,7 +126,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -NoExit -EncodedCommand <Encod
 
 **Results:**
 ![Remote Window Command Prompt Executable](../images/cmdline-final-attack.png)
-* Displays the computer name: `DESKTOP-JME75AT
+* Displays the computer name: `DESKTOP-JME75AT`     
 * Displays Account Username: `test`
 * Displays Network Configuration:
     * IPv6 Address: `fe80::23d:be12:f89f:4a47%4`
