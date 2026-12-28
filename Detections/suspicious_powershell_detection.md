@@ -39,6 +39,7 @@ ipconfig
 EOF
 python3 -m http.server 8080
 ```
+     
      * This creates a web server running on the Kali Linux VM so that the Windows VM can download the file, which is realistic to how a real attacker would host a payload 
 
 | Script | What it does |
