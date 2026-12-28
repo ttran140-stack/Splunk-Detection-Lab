@@ -39,7 +39,7 @@ ipconfig
 EOF
 python3 -m http.server 8080
 ```
-* This creates a web server running on the Kali Linux VM so that the Windows VM can download the file, which is realistic to how a real attacker would host a payload 
+     * This creates a web server running on the Kali Linux VM so that the Windows VM can download the file, which is realistic to how a real attacker would host a payload 
 
 | Script | What it does |
 | :--- | :--- |
@@ -51,4 +51,6 @@ python3 -m http.server 8080
 | `"Lab test: script ran" \| Out-File "$env:TEMP\lab-test.txt"` | Saves a `.txt` file in Window's temproary folders, and writes "`Lab test: script ran`". `Out-File` is a PowerShell command saves the string into the `.txt` file. `$env:TEMP\lab-test.txt` shortcut that creates the destination path (to the users' temp folder) |
 | `EOF` | Closes the `.txt` file which finishes writiing inside `updates.ps1` |
 | `python3 -m http.server 8080` | Launches a Python built-in server on TCP port 8080 to serve files over | 
+
+<br><br>
 
