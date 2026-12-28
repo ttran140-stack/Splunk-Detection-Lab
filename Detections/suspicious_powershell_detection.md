@@ -28,4 +28,27 @@ From initial brute force attack, used the RDP access to run a Base64-encoded Pow
 ```
 * **Confirm Sysmon is sending log data to Splunk**, (check [Project Setup](../setup.md), Add-ons/Splunk Universal Forwarder)
 * **Confirm a working RDP session** to the Windows VM using the account cracked in the brute force detection
+* **Set up the "Malicious" Script**, which in this lab, will only collect harmless system information and serve it over a local server using this script in the Kali Linux Command Line:
+```bash
+mkdir -p ~/web && cd ~/web
+cat > update.ps1 << 'EOF'
+whoami
+hostname
+ipconfig
+"Lab test: script ran" | Out-File "$env:TEMP\lab-test.txt"
+EOF
+python3 -m http.server 8080
+```
+* This creates a web server running on the Kali Linux VM so that the Windows VM can download the file, which is realistic to how a real attacker would host a payload 
+
+| Script | What it does |
+| :--- | :--- |
+| `mkdir -p ~/web && cd ~/web` | Creates 'web' directory inside the home folder.`-p` is to prevent any errors if the directory already exists/needs parent folders. `cd ~/web moves shell to the same root directory as the web server so they have the same root. `cd ~/web` only works if the script before `&&` works first  |
+| `cat > update.ps1 >> 'EOF'` | opens file named '`update.ps1`' to be written in, and `<< 'EOF'` starts the document from **there**, which everything that's written from then on is inputted into `update.ps1` until a line contain 'EOF' is typed. |
+| `whoami` | Prints the current user account on Windows executable programs |
+| `hostname` | Prints the host machine's computer name on Windows executable programs|
+| `ipconfig` | Prints machine's network details (IPs, subnets, gateways) on Windows executable programs |
+| `"Lab test: script ran" \| Out-File "$env:TEMP\lab-test.txt"` | Saves a `.txt` file in Window's temproary folders, and writes "`Lab test: script ran`". `Out-File` is a PowerShell command saves the string into the `.txt` file. `$env:TEMP\lab-test.txt` shortcut that creates the destination path (to the users' temp folder) |
+| `EOF` | Closes the `.txt` file which finishes writiing inside `updates.ps1` |
+| `python3 -m http.server 8080` | Launches a Python built-in server on TCP port 8080 to serve files over | 
 
