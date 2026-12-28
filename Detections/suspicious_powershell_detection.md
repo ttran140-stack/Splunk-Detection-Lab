@@ -29,6 +29,7 @@ From initial brute force attack, used the RDP access to run a Base64-encoded Pow
 * **Confirm Sysmon is sending log data to Splunk**, (check [Project Setup](../setup.md), Add-ons/Splunk Universal Forwarder)
 * **Confirm a working RDP session** to the Windows VM using the account cracked in the brute force detection
 * **Set up the "Malicious" Script**, which in this lab, will only collect harmless system information and serve it over a local server using this script in the Kali Linux Command Line:
+
 ```bash
 mkdir -p ~/web && cd ~/web
 cat > update.ps1 << 'EOF'
@@ -39,8 +40,7 @@ ipconfig
 EOF
 python3 -m http.server 8080
 ```
-     
-     * This creates a web server running on the Kali Linux VM so that the Windows VM can download the file, which is realistic to how a real attacker would host a payload 
+    * This creates a web server running on the Kali Linux VM so that the Windows VM can download the file, which is realistic to how a real attacker would host a payload 
 
 | Script | What it does |
 | :--- | :--- |
