@@ -88,7 +88,7 @@ sudo nmap -n -Pn -sS <Victim_IP>
 
 <br><br>
 
-## Detection
+## Detection ✅🔍
 * Time Range Picker in all of these Splunk Searches are set to **In the past 15 minutes**
 
 **In Splunk:**

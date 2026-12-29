@@ -140,7 +140,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -NoExit -EncodedCommand <Encod
 
 <br><br>
 
-## Detection
+## Detection ✅🔍
 * Time Range Picker in all of these Splunk Searches are set to **In the past 15 minutes**
 
 ### In Splunk, see if any PowerShell actions have been done:
