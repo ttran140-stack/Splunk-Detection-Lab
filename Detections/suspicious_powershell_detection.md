@@ -16,7 +16,7 @@
 ## Summary
 From initial brute force attack, used the RDP access to run a Base64-encoded PowerShell command which downloaded a script from the Kali Linux VM and executed it in the Windows 10 VM. Splunk was then used to detect the suspicious activity using sysmon process creation logs.
 * Attackers encode PowerShell commands to prevent immediately noticing malicious activity, and use `DownloadString()` to be able to use more tools without saving a file to disk (A "download cradle")
-**This attack continues directly from the brute force detection**: it uses the exploited Windows 10 VM credentials from the brute force attack to be able to run suspicious powershell scripts on it, which displays a realistic attack chain
+**This attack continues from the brute force detection**: (Assuming that the same brute force attack is done to local account **`trant`**) It uses the exploited Windows 10 VM credentials from a brute force attack to be able to run suspicious powershell scripts on it, which displays a realistic attack chain
 
 <br><br>
 
@@ -253,7 +253,34 @@ index=sysmon EventCode=1 ParentImage="*\\powershell.exe" | table _time, Image, C
 
 <br><br>
 
+## Next Steps
+* Isolate the host since commands were ran (can prevent lateral movement or any further damage outside of the account)
+* Disable Credentials to make sure no one (including the actual host) can get in
+* Block the Attacker IP, and harden configuration that allows this connection to occur (such as RDP)
+* Find and preserve any downloaded scripts/files from the attacker (`$env:TEMP\lab-test.txt` in this lab)
+* Search for lateral movement from the attacker, and eradicate any access from the attacker
 
+<br><br>
+
+## Limitations/False Positives
+* **Some Flags are used by authorized actors**
+    * Flags like `-ExecutionPolicy Bypass` is common for deployments by Admins, which can be negligible for real searches
+* **Rewording/Shortening Flags**
+    * Some flags such as `-EncodedCommand` (`-e`, `-en`, `-enc`) can be shortened, and `DownloadString()` can be written in other ways with different .NET download methods. This means that searches require more tuning to account for these variants.
+* **Sysmon Configuration Limitation**
+    * A different config for Sysmon (other than SwiftOnSecurity) can result in different outputs for events (missing or over-recording events)
+* **Different variations of `powershell.exe`**
+    * Renamed binaries can evade these searches. Newer `pwsh.exe` is also not accounted for in searches (Powershell 6-7)
+
+<br><br>
+
+## Lessons Learned
+* Encoded commands are not encrypted commands; Encoded commands are reversible with public algorithms, and aren't used for preventing unauthorized access to its contents
+* Sysmon Event 1 searches paired with Sysmon Event 3 searches showcases a more complete idea of what attack occured, and how it did
+* Sysmon's `ParentImage` field is useful for finding unconventional chains of processes; such as opening `powershell.exe` on `cmd.exe` instead of opening it straight from the UI.
+* Searches need to be more detailed and well tuned for real attacks as these searches only consider the lab's environment/circumstances (names of flags in searches)
+    * Same can go to different attack methods as real enterprise SOCs should be able to detect increasingly complex/stealthy attacks
+* Adding this to the attack chain (built on the brute force attack) is more convincing than separate individual detections.
 
 
 
