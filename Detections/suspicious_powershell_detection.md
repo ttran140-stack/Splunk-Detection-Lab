@@ -248,7 +248,7 @@ index=sysmon EventCode=1 ParentImage="*\\powershell.exe" | table _time, Image, C
 * **Who:** User `trant`
 * **What happened:** An encoded PowerShell command that was fetched from a remote session which was downloaded/ran a script from another host. This script ran follow-on processes to gain basic system information
 * **When:** `05:23:53  2026-12-24` UTC
-* **Severity:** High: This is not just reconnaissance or a failed attempt that was detected, it was actual code execution with a remote session from an external malicious host (A more damaging chain of commands are possible)
+* **Severity:** High: This is not just reconnaissance or a failed attempt that was detected, as it was actual code execution with a remote session from an external malicious host (A more damaging chain of commands are possible)
 * **Verdict:** True positive: since attack was simulated for project purposes
 
 <br><br>
@@ -270,17 +270,17 @@ index=sysmon EventCode=1 ParentImage="*\\powershell.exe" | table _time, Image, C
 * **Sysmon Configuration Limitation**
     * A different config for Sysmon (other than SwiftOnSecurity) can result in different outputs for events (missing or over-recording events)
 * **Different variations of `powershell.exe`**
-    * Renamed binaries can evade these searches. Newer `pwsh.exe` is also not accounted for in searches (Powershell 6-7)
+    * Renamed binaries can evade these searches. Newer "`pwsh.exe`" is also not accounted for in searches (Powershell 6-7)
 
 <br><br>
 
 ## Lessons Learned
-* Encoded commands are not encrypted commands; Encoded commands are reversible with public algorithms, and aren't used for preventing unauthorized access to its contents
-* Sysmon Event 1 searches paired with Sysmon Event 3 searches showcases a more complete idea of what attack occured, and how it did
+* **Encoded commands are not encrypted commands**; Encoded commands are reversible with public algorithms, and aren't used for preventing unauthorized access to its contents
+* **Sysmon Event 1** searches paired with **Sysmon Event 3** searches showcases a **more complete idea** of what attack occured, and how it did
 * Sysmon's `ParentImage` field is useful for finding unconventional chains of processes; such as opening `powershell.exe` on `cmd.exe` instead of opening it straight from the UI.
-* Searches need to be more detailed and well tuned for real attacks as these searches only consider the lab's environment/circumstances (names of flags in searches)
+* **Searches need to be more detailed and well tuned for real attacks** as these searches only consider the lab's environment/circumstances (names of flags in searches)
     * Same can go to different attack methods as real enterprise SOCs should be able to detect increasingly complex/stealthy attacks
-* Adding this to the attack chain (built on the brute force attack) is more convincing than separate individual detections.
+* **Adding this to the attack chain** (built on the brute force attack) is more convincing than separate individual detections.
 
 
 
