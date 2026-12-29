@@ -150,7 +150,7 @@ index=sysmon EventCode=1 Image="*\\powershell.exe"
 ```
 | Line | What it does |
 | :--- | :--- |
-| `index=sysmon EventCode=1` | Filters search for only process creation events from Sysmon |
+| `index=sysmon EventCode=1` | Filters search for only **process creation events** from Sysmon |
 | `Image="*\\powershell.exe"` | Makes sure the filepath ends with `"\powershell.exe"` (only PowerShell processes) |
 | `table _time, User, ParentImage, CommandLine` | Displays time of event, who ran it, what launched it (filepath), and the full command |
 
@@ -164,10 +164,9 @@ index=sysmon EventCode=1 Image="*\\powershell.exe"
 
 <br><br>
 
-### Now, check for actual **Suspicious** PowerShell Executions in Splunk:
+### Now, detect the actual **Suspicious** PowerShell Executions in Splunk:
 ```
-index=sysmon EventCode=1 Image="*\\powershell.exe" (CommandLine="* -enc*" OR CommandLine="*ExecutionPolicy Bypass*" OR CommandLine="*DownloadString*")
-| table _time, User, ParentImage, CommandLine
+index=sysmon EventCode=1 Image="*\\powershell.exe" (CommandLine="* -enc*" OR CommandLine="*ExecutionPolicy Bypass*" OR CommandLine="*DownloadString*") | table _time, User, ParentImage, CommandLine
 ```
 | Line | What it does |
 | :--- | :--- |
@@ -184,14 +183,75 @@ index=sysmon EventCode=1 Image="*\\powershell.exe" (CommandLine="* -enc*" OR Com
 
 <br><br>
 
+## Investigation
+
 ### Decode the Base64-Encoded String:
 * Decode the string since it is an obvious encoded string within the command using **PowerShell**:
 ```bash
 [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('<Encoded String>'))
 ```
-* 
+* **Decodes a Base64-Encoded UTF-16LE String into original readable command**
 
+<br>
 
+**Results:**
+
+![Decode the Base64-Encoded String](../images/string-decode.png)
+* Confirms the command downloads `updates.ps1` from the attacker's IP address (`192.168.20.12`) and runs it
+
+<br><br>
+
+### Try to find if PowerShell made any network connections within the attack's timeframe:
+```
+index=sysmon EventCode=3 Image="*\\powershell.exe" | table _time, DestinationIp, DestinationPort
+```
+| Line | What it does |
+| :--- | :--- |
+| `index=sysmon EventCode=3` | Filters search for **network connection events** from Sysmon |
+| `table _time, DestinationIp, DestinationPort` | Creates a table to show events' time of occurrence, the IP address the connection was made to, and a remote port that was used for the network connection | 
+
+<br>
+
+**Results:**
+
+![Third Suspicious PowerShell Search](../images/powershell-spl-search3.png)
+* Displays exact time the connection through PowerShell was made (`2026-12-24 00:23:53:527`)
+* Displays the IP address the connection was made to: `192.168.20.12` (Kali Linux VM IP)
+* Displays the remote port that was used for the connection: Port `8080`
+
+<br><br>
+
+### Finally, check what programs PowerShell actually run within that command:
+```
+index=sysmon EventCode=1 ParentImage="*\\powershell.exe" | table _time, Image, CommandLine
+```
+| Line | What it does |
+| :--- | :--- |
+| `index=sysmon EventCode=1` | Filters search for **process creation events** from Sysmon |
+| `ParentImage="*\\powershell.exe"` | Filters search to programs that were launched from PowerShell |
+| `table _time, Image, CommandLine` | Displays table with columns of time of event occurrence, the program's executable filepath, and the actual string command | 
+
+<br>
+
+**Results:**
+
+![Fourth Suspicious PowerShell Search](../images/powershell-spl-search4.png)
+* This shows the commands executed that were written in `updates.ps1`:
+    * `ipconfig.exe`
+    * `HOSTNAME.EXE`
+    * `whoami.exe`
+* These also were at almost exactly the same time as the network connection (Sysmon Event 3) to the attacker IP at port `8080` from 
+
+<br><br>
+
+## Analyst Assessment:
+* **Who:** User `trant`
+* **What happened:** An encoded PowerShell command that was fetched from a remote session which was downloaded/ran a script from another host. This script ran follow-on processes to gain basic system information
+* **When:** `05:23:53  2026-12-24` UTC
+* **Severity:** High: This is not just reconnaissance or a failed attempt that was detected, it was actual code execution with a remote session from an external malicious host (A more damaging chain of commands are possible)
+* **Verdict:** True positive: since attack was simulated for project purposes
+
+<br><br>
 
 
 
