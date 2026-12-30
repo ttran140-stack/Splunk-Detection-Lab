@@ -83,7 +83,8 @@ index=wineventlog EventCode=1102 | table _time, user, Computer
 <br><br>
 
 ## Investigation
-* **In Splunk:**
+
+### See if any of the Windows Security Logs were cleared In Splunk:**
 ```
 index=wineventlog (EventCode=5152 OR EventCode=4625) OR (index=sysmon EventCode=1)
 | stats count by index, EventCode
@@ -91,5 +92,54 @@ index=wineventlog (EventCode=5152 OR EventCode=4625) OR (index=sysmon EventCode=
 | Line | What it does |
 | :--- | :--- |
 | `index=wineventlog (EventCode=5152 OR EventCode=4625)` | Filters search for events of blocked network traffic or failed account logons (Nmap Scan/Brute Force Attempts) |
-| `OR (index=sysmon EventCode=1)` | Also counts PowerShell/LOLBin process creation evidence from Sysmon |
-| `stats count by index, EventCode` | Totals each event type separately, so nothing is double counted across indexes |
+| `OR (index=sysmon EventCode=1)` | Also filters to search for Sysmon process creation events (Suspicious PowerShell) |
+| `stats count by index, EventCode` | Counts each event by `EventCode`, **to emphasize if logs have been cleared or not** |
+
+<br>
+
+**Results:**
+![Post-Attack Check if Windows Security Logs were cleared in Splunk](../images/after-logclear-splunk-winevents.png)
+* This confirms that there are still many process creation (Sysmon Event Code 1 had 37 events) and blocked network traffic events (Windows EventCode 5152 had 2140 events) still logged in Splunk, and that **Windows Security Logs in Splunk were NOT cleared alongside actual Windows Security Logs**.
+    * EventCode 4625 loaded in after a couple minutes of letting the search idle 
+
+<br><br>
+
+## Analyst Assessment: 
+* **Who:** User `trant`
+* **What happened:** With compromised RDP access to `trant`, the attacker cleared the Windows Security Event Log on the victim machines to clear evidence of Nmap Scan, brute force attempts, and PowerShell and LOLBin Attempt detections
+* **When:** `2026-12-28` 19:30:10` UTC 
+* **Severity:** High: Log clearing is almost never done in any cases, and is a high indicator of an attacker trying to cover tracks of activity
+* **Verdict:** True positive : Security Log was actually cleared for project purposes
+
+<br><br>
+
+## Next Steps
+* Identify if there was any reason or authorization for clearing of these logs
+* Confirm that the account is **most definitley compromised**, since clearing whole logs are almost never done, and is not just suspicious activity
+* Disable the account and block access to it (change credentials)
+* Analyze if the forwarder itself could be or was tampered with to stop/change any logs ingested.
+* Escalate as a high priority alert, since the attacker can have access to other systems/possibly used lateral movement to other accounts
+* Restore the account from a verified clean snapshot
+*Limit admin rights/harden account settiings (harden ACL for RDP, upgrade to Windows 11, move Splunk to a separate server)
+
+<br><br>
+
+## Limitations/False Positives
+* **Methods of Search only look for Windows Security Log Clearing**
+    * If an attacker were to have gotten access to Splunk's forwarder configuration, they can disable logging which these methods of search would not be able to capture since Splunk was used to detect this defense evasion
+* **Log clearing for maintenance is possible, but rare**
+    * Some environments clear some logs, and in a real SOC environment there would be allow lists and planned/timed maintenance windows to prevent alerting of log clearing
+* **Other logs other than Windows Security Logs are not included**
+    * Clearing any other logs such as Application or System logs creates Event ID 104
+* **Splunk runs on the victim machine within the lab**
+    * This would not occur inside a real SOC environment, and whoever has access to the account can also tamper with Splunk logs
+
+<br><br>
+
+## Lessons Learned
+* Clearing the Windows Event Logs does not further change Splunk logs, as they're already ingested as its own log data
+    * Apart of the reason SIEMs are so popular
+* A detection of log clearing such as this one almost always means that an account/machine is compromised, and doesn't need further investigation once confirmed that there were no maintenance windows
+* Being able to document an end-to-end attack chain (Nmap Scan → brute force exploit → Suspicious PowerShell/LOLBin Abuse attempt → log clearing) is more realistic and complete than individual random detections
+* A SIEM should function on another machine, and not on a machine with admin privelege access where the SIEM's logs can be tampered
+
