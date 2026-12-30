@@ -163,7 +163,7 @@ index=wineventlog source="*Windows Defender*" (EventCode=1116 OR EventCode=1117)
 * **Real Software Update/Installer tools can be detected as false positives for LOLBin Abuse**
     * Some installers/update software sometimes pass a URL to these binaries to carry out legitimate processes
 * **Possibility of renamed binaries**
-    * The Splunk searches search for specific binary names (such as `certutil.exe`), which can be evaded using [Binary Renaming/Masquerading from MITRE ATT&CK T1036.003: Masquerading: Rename Legitimate Utilities](https://attack.mitre.org/techniques/T1036/003/) 
+    * The Splunk searches search for specific binary names (such as `certutil.exe`), which can be evaded using Binary Renaming/Masquerading from [MITRE ATT&CK T1036.003: Masquerading: Rename Legitimate Utilities](https://attack.mitre.org/techniques/T1036/003/) 
 
 <br><br>
 
