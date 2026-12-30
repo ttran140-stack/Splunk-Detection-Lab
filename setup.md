@@ -187,7 +187,9 @@ The forwarder is a lightweight agent that reads logs and sends them to Splunk En
 
 <br>
 
-Confirm that the file **`inputs.conf`** is exactly the same as the ****
+Confirm that the file **`inputs.conf`** is exactly the same as the ***
+* Add **Sysmon** and **Microsoft Defender** stanzas
+* Add `index= <Correlating Index>` to each stanza
 
 <br><br>
 
@@ -207,15 +209,9 @@ Confirm that the file **`inputs.conf`** is exactly the same as the ****
 | 11 | Data is current | `index=sysmon OR index=wineventlog \| stats latest(_time) by index` in Splunk Search | Within the last minute or two |
 | 12 | Forwarder connected | `index=_internal source=*metrics.log* group=tcpin_connections \| stats count by hostname` in Splunk Search | Forwarder host listed |
 
-**Time range:** run these with a fixed range such as Last 24 hours, not "All time (real-time)".
+**Time range:** run these with a fixed range such as "Last 24 hours", not "All time (real-time)".
 
-Take a **snapshot** of both VMs once everything passes for pre-attack baseline
+Take a **snapshot** of both VMs once everything passes for pre-attack baseline and backup
 
 <br><br>
 
-## 8. Snapshot log
-
-| Snapshot | VM | Date | State |
-|---|---|---|---|
-| `<name>` | Windows | `<date>` | `<description>` |
-| `<name>` | Kali | `<date>` | `<description>` |
