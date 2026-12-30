@@ -1,7 +1,7 @@
 # LOLBin Abuse Attempt Detection
-*  Using `certutil.exe`
+*  **Using `certutil.exe`**
 
-<br><br>
+<br>
 
 | Category | Details |
 | :--- | :--- |
