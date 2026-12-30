@@ -149,4 +149,22 @@ index=wineventlog source="*Windows Defender*" (EventCode=1116 OR EventCode=1117)
 <br><br>
 
 ## Next Steps
+* Confirm that the file `payload.ps1`, or any other unauthorized download is actually **not** on the disk
+* Confirm that the attacker did not attempt/succeed using any other authorized Microsoft binaries, such as `bitsadmin.exe`, `mshta.exe`, or `regsvr32.exe`
+* Run further Microsoft Defender scan for assurance
+* Escalate the situation, even if access to the account was blocked, and preserve any Microsoft Defender's logs for forensics
+* Continue to collect Microsoft Defender logs to surveil for further exploit attempts
 
+<br><br>
+
+## Limitations/False Positives
+* **Searching for only `Image` names won't work effectively in real environments**
+    * Since undiscovered LOLBins are constantly being exploited everyday, SOC analysts must be able to detect unusual parent-child process pairings instead of just fixed `Image` value name filters (like `Image="*\\certutil.exe"`)
+* **Real Software Update/Installer tools can be detected as false positives for LOLBin Abuse**
+    * Some installers/update software sometimes pass a URL to these binaries to carry out legitimate processes
+* **Possibility of renamed binaries**
+    * The Splunk searches search for specific binary names (such as `certutil.exe`), which can be evaded using [Binary Renaming/Masquerading from MITRE ATT&CK T1036.003: Masquerading: Rename Legitimate Utilities](https://attack.mitre.org/techniques/T1036/003/) 
+
+<br><br>
+
+## Lessons Learned
