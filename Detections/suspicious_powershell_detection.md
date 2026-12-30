@@ -247,7 +247,7 @@ index=sysmon EventCode=1 ParentImage="*\\powershell.exe" | table _time, Image, C
 ## Analyst Assessment:
 * **Who:** User `trant`
 * **What happened:** An encoded PowerShell command that was fetched from a remote session which was downloaded/ran a script from another host. This script ran follow-on processes to gain basic system information
-* **When:** `05:23:53  2026-12-24` UTC
+* **When:** `2026-12-24 05:23:53` UTC
 * **Severity:** High: This is not just reconnaissance or a failed attempt that was detected, as it was actual code execution with a remote session from an external malicious host (A more damaging chain of commands are possible)
 * **Verdict:** True positive: since attack was simulated for project purposes
 

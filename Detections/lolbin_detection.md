@@ -134,9 +134,19 @@ index=wineventlog source="*Windows Defender*" (EventCode=1116 OR EventCode=1117)
 **Results:**
 ![Microsoft Defenders Splunk Search](../images/microsoft-defenders-LOLBin-detection.png)
 * Search displays **one event with EventCode 1117** and **one event with EventCode=1116** occuring at around the same time (`2026-12-28 13:54` to `2026-12-28 13:55`) as the actual attack occurence
-    * This shows that Microsoft Defender's first **detected** the malicious command (EventCode=1116 at `2026-12-28 13:54:46`), then took actions on the threat (EventCode=1117 at `2026-12-28 13:55:02`)
+    * This shows that Microsoft Defender's first **detected** the malicious command (EventCode=1116 at `2026-12-28 13:54:46`), then **took actions** on the threat (EventCode=1117 at `2026-12-28 13:55:02`)
 * Shows no "`Message`" due to a highly probable **wrong fieldname**
 
 <br><br>
 
 ## Analyst Assessment
+* **Who:** User `trant`
+* **What happened:** A built-in trusted Windows command-line binary used to manage certificates (`certutil.exe`) was used by an outsider threat in a command to attempt to download a file from an external host. Windows Security managed to detect and block the command before it could process
+* **When:** `2026-12-28 18:54:46` UTC
+* **Severity:** Medium: Due to the proces being blocked by Windows Security, no outcome in any malicious files downloaded to the disk. Though, the attempts shows that an unauthorized host has access to the account and is actively implementing other tools 
+* **Verdict:** True positive : since the trusted binary abuse was simulated for project purposes
+
+<br><br>
+
+## Next Steps
+
