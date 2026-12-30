@@ -168,3 +168,7 @@ index=wineventlog source="*Windows Defender*" (EventCode=1116 OR EventCode=1117)
 <br><br>
 
 ## Lessons Learned
+* **Even with built-in security controls that block an attack** before Sysmon logs can detect it, attack attempts are **still true positive events** that should be documented
+* Pulling **no results from one log does not mean that no events occurred** (Sysmon logs compared to Microsoft Defenders logs) 
+* Being able to **search for behavior** (such as a tool and a URL) **is able to pull more true positive detections** than just searching for a single binary name alone.
+* Even tools that are considered to be **'trusted' can be abused** for harmful intentions
