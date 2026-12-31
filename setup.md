@@ -1,7 +1,6 @@
 # Configuration and Setup Walkthrough
 
 This guide documents how this lab was set up to collect detection logs from Splunk, and why they were set up in this way.
-
 ___
 
 ## 1. Lab Environment
@@ -187,7 +186,7 @@ The forwarder is a lightweight agent that reads logs and sends them to Splunk En
 
 <br>
 
-Confirm that the file **`inputs.conf`** is exactly the same as the ***
+Confirm that the file **`inputs.conf`** is exactly the same as in [this inputs.conf](splunk_config_files/splunk/inputs.conf)
 * Add **Sysmon** and **Microsoft Defender** stanzas
 * Add `index= <Correlating Index>` to each stanza
 

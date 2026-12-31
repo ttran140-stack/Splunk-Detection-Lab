@@ -30,7 +30,7 @@
 
 <br>
 
-## 4. Real-time Searches gave Small and Useless Counts for Detections
+## 4. Real-time Searches gave Small and Useless Counts for Detections ⏱️
 
 | **Symptom:** | Searches set on real-time for the time range picker only outputted a handful of events that would cover only a few minutes |
 | **Cause:** | Time range picker was on "All time (real-time)", which would only collect events that happen after the search (continous **real-time** search) |
@@ -38,7 +38,7 @@
 
 <br>
 
-## 5. Search Outputted Empty Statistics (No Search results)
+## 5. Search Outputted Empty Statistics (No Search results) ❌📊
 
 | **Symptom:** | Statistics tab in Splunk Search showed nothing, while there were events within the events tab |
 | **Cause:** | There were wrong field names within the search such as `Source_Address` or `Destination_Port`. Since Splunk doesn't give an error alert when wrong field names are used, it just returns empty results |
