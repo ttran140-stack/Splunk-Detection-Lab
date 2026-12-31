@@ -16,7 +16,7 @@
 ## Summary
 From initial brute force attack, used the RDP access to run a Base64-encoded PowerShell command which downloaded a script from the Kali Linux VM and executed it in the Windows 10 VM. Splunk was then used to detect the suspicious activity using sysmon process creation logs.
 * Attackers encode PowerShell commands to prevent immediately noticing malicious activity, and use `DownloadString()` to be able to use more tools without saving a file to disk (A "download cradle")
-**This attack continues from the brute force detection**: (Assuming that the same brute force attack is done to local account **`trant`**) It uses the exploited Windows 10 VM credentials from a brute force attack to be able to run suspicious powershell scripts on it, which displays a realistic attack chain
+**This attack continues from the brute force detection**: (Assuming that the same brute force attack is done to local account **`trant`**). It uses the exploited Windows 10 VM credentials from a brute force attack to be able to run suspicious powershell scripts on it, which displays a realistic attack chain
 
 <br><br>
 

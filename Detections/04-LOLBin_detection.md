@@ -28,7 +28,7 @@ From initial access of RDP through brute force/powershell attacks, used `certuti
  ```bash
         Get-Service Sysmon64
 ```
-* **Confirm Sysmon is sending log data to Splunk**, (check [Project Setup](../setup.md), Add-ons/Splunk Universal Forwarder)
+* **Confirm Sysmon is sending log data to Splunk**, (check [Project Setup Splunk Addons](../setup.md#add-ons) and [Project Setup, Universal Forwarder](../setup.md#universal-forwarder))
 * **Confirm a working RDP session** to the Windows VM using the account cracked (`trant`) via methods within the brute force detection
 
 ## Attack Simulation
@@ -52,7 +52,7 @@ cd ~/web && python3 -m http.server 8080
 xfreerdp3 /v:<Victim_IP> /u:<Victim Account Name> /cert:ignore +clipboard
 ```
 
-Reference [suspicious_powershell_detection.md ](Detections/03-suspicious_powershell_detection.md), in **"RDP into the Victim Machine"** for command breakdown.
+Reference [suspicious_powershell_detection.md, RDP into the victim machine](03-suspicious_powershell_detection.md#rdp-into-the-victim-machine),  for command breakdown.
 
 ![RDP into the victim machine again](../images/LOLbin-rdp-login.png)
 
