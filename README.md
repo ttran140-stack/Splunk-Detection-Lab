@@ -23,7 +23,7 @@
     * **Virtual Machines**:
         * **Victim VM**: Monitored Windows 10 machine, with Splunk Enterprise server for log ingestion
         * **Attacker VM**: Kali Linux Machine
-            * Tools: Nmap, Hydra, Metasploit
+            * Tools: Nmap, Hydra, FreeRDP, Base64, Python, wevutil
 
 <br><br>
 
@@ -32,6 +32,7 @@
 | :--- | :--- | :--- |
 | **Sysmon** | `sysmon` | Process creation (Event ID 1), network connections (Event ID 3) |
 | **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625) and firewall/filtering platform connections (5156). |
+| **Microsoft Defender Logs** | `wineventlog` | Threat Detection and Remediation Action to Threat events (1116, 1117) |
 
 <br><br>
 

@@ -15,7 +15,7 @@ ___
 | Attacker | VM `Kali-Linux-SOC1`: Kali Linux `<version>` |
 | Attacker specs | 2 cores, 4 GB RAM |
 | Victim IP | `192.168.20.13` |
-| Attacker IP | `192.168.20.13` |
+| Attacker IP | `192.168.20.12` |
 | Splunk | Splunk Enterprise 10.6.1.1 |
 | Forwarder | Splunk Universal Forwarder |
 
@@ -56,7 +56,7 @@ The victim is intentionally weak so there is something to attack. Record exactly
 | RDP | `Enabled` | Port 3389 target |
 | SMB file sharing | `Enabled` | Port 445 target |
 | Windows Firewall | `On, with rules listed below` | Must be on to generate 5157/5152 events |
-| Defender | `Off` | Affects some scenarios |
+| Defender | `Enabled` | Windows Defender Logs used in LOLBin Abuse Attempt Detection (ID 1116/1117) |
 
 <br><br>
 
