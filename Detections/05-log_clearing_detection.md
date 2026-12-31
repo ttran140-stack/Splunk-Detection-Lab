@@ -107,7 +107,7 @@ index=wineventlog (EventCode=5152 OR EventCode=4625) OR (index=sysmon EventCode=
 ## Analyst Assessment: 
 * **Who:** User `trant`
 * **What happened:** With compromised RDP access to `trant`, the attacker cleared the Windows Security Event Log on the victim machines to clear evidence of Nmap Scan, brute force attempts, and PowerShell and LOLBin Attempt detections
-* **When:** `2026-12-28` 19:30:10` UTC 
+* **When:** `2026-12-28 19:30:10` UTC 
 * **Severity:** High: Log clearing is almost never done in any cases, and is a high indicator of an attacker trying to cover tracks of activity
 * **Verdict:** True positive : Security Log was actually cleared for project purposes
 
@@ -138,7 +138,7 @@ index=wineventlog (EventCode=5152 OR EventCode=4625) OR (index=sysmon EventCode=
 
 ## Lessons Learned
 * Clearing the Windows Event Logs does not further change Splunk logs, as they're already ingested as its own log data
-    * Apart of the reason SIEMs are practical
+    * One of the reasons SIEMs are practical
 * A detection of log clearing such as this one almost always means that an account/machine is compromised, and doesn't need further investigation once confirmed that there were no maintenance windows
 * Being able to document an end-to-end attack chain (Nmap Scan → brute force exploit → Suspicious PowerShell/LOLBin Abuse attempt → log clearing) is more realistic and complete than individual random detections
 * A SIEM should function on another machine, and not on a machine with admin privelege access where the SIEM's logs can be tampered

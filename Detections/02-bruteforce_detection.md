@@ -144,7 +144,7 @@ index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
 ## Analyst Assessment
 * **Who:** User `test`
 * **What happened:** A single source attempted 5 failed logins to user account `test` before successfully logging in, which exhibits a brute force login.
-* **When**: `17:46:25  2026-12-23` UTC
+* **When**: `2026-12-23 17:46:25` UTC
 * **Severity:** High: Account with privileges is potentially compromised since there is a successful login.
     * If there's no successful login, Severity is Medium
 * **Verdict:** True positive: Since attack was simulated for project purposes

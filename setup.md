@@ -129,7 +129,7 @@ Event Viewer path: **Applications and Services Logs → Microsoft → Windows �
 
 1. Install Splunk Enterprise on the Windows VM.
 2. Open the web UI in a **modern browser** at `http://localhost:8000`. The default browser in some Windows images lacks `Object.hasOwn`, which blanks several Splunk pages (see troubleshooting page)
-3. Allow app installs through the UI by adding `config/limits.conf` to `C:\Program Files\Splunk\etc\system\local\`.
+3. Allow app installs through the UI by adding `splunk_config_files/splunk/limits.conf` to `C:\Program Files\Splunk\etc\system\local\`.
 4. Restart Splunk after configuration changes:
 
 ```powershell
