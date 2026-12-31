@@ -153,8 +153,8 @@ index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
 
 ## Next Steps
 * If the account is compromised, disable it. If not, then reset to a strong password.
-* Block the suspectedsource IP
-* End active sessions on the compromised account
+* Block the suspected source IP
+* End active sessions on the compromised account and escalate this issue as a compromised account
 * Check if there was any damage done on the user account after successful login, and perform forensics to preserve digital evidence
 * Use policies/implementations of stronger passwords, MFA, RDP restrictions, and account lockout to harden access to user accounts
 

@@ -148,7 +148,7 @@ index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 * Investigate if the source IP has done anything else, such as checking for a **brute force attack** 
     * Contain the source, and isolate trant's machine if the source has access to trant's machine
 * Block open ports that don't need to be open
-* Block the source if it's not authorized
+* Block the source IP if it's not authorized
 
 <br><br>
 

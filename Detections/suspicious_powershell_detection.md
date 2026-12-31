@@ -259,6 +259,7 @@ index=sysmon EventCode=1 ParentImage="*\\powershell.exe" | table _time, Image, C
 * Block the Attacker IP, and harden configuration that allows this connection to occur (such as RDP)
 * Find and preserve any downloaded scripts/files from the attacker (`$env:TEMP\lab-test.txt` in this lab)
 * Search for lateral movement from the attacker, and eradicate any access from the attacker
+* Tune the search better for shortened flags, and make it more advanced for behavioral activity rather than dependening on flag names
 
 <br><br>
 
