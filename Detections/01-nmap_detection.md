@@ -82,7 +82,7 @@ sudo nmap -n -Pn -sS <Victim_IP>
 * Open Ports:
     * 135/tcp → Remote Procedure Call
     * 139/tcp → NetBIOS Session Service
-    * 445/tcp → HyperText Transfer Protocol Secure
+    * 445/tcp → Microsoft-DS SMB (Server Message Block)
     * 3389/tcp → Remote Desktop Protocol
     * 8000/tcp → HTTP Alternate
 
@@ -137,7 +137,7 @@ index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 ## Analyst Assessment 
 * **Who:** User "**trant**"
 * **What happened:** A host within the lab scanned user trant's machine for 1,000 ports within a small amount of time, finding 5 that were open.
-* **When**: `01:15:18   2026/12-2026` UTC
+* **When**: `2026-12-23 01:15:18` UTC
 * **Severity:** Medium: System not compromised, but a reconnaissance suggest an upcoming attack.
 * **Verdict:** True positive: since attack was simulated for project purposes
 

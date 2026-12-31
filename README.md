@@ -28,7 +28,7 @@
     * **Virtual Machines**:
         * **Victim VM**: Monitored Windows 10 machine, with Splunk Enterprise server for log ingestion
         * **Attacker VM**: Kali Linux Machine
-            * Tools: Nmap, Hydra, FreeRDP, Base64, Python, wevutil
+            * Tools: Nmap, Hydra, FreeRDP, Base64, Python, wevtutil
 
 <br><br>
 
@@ -36,7 +36,7 @@
 | Log Source | Index | Purpose |
 | :--- | :--- | :--- |
 | **Sysmon** | `sysmon` | Process creation (Event ID 1), network connections (Event ID 3) |
-| **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625) and firewall/filtering platform connections (5156). |
+| **Windows Security Logs** | `wineventlog` | Authentication events (4624, 4625), firewall/filtering platform connections (5156), WFP packet drop (5152), and clearing of security logs (1102) |
 | **Microsoft Defender Logs** | `wineventlog` | Threat Detection and Remediation Action to Threat events (1116, 1117) |
 
 <br><br>
@@ -47,7 +47,7 @@
 | 1 | [**Nmap Scan**](Detections/01-nmap_detection.md) | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | Windows Security 5152, 5156 | ✅ Detected |
 | 2 | [**Brute Force Attack**](Detections/02-bruteforce_detection.md) | [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) | Windows Security 4624, 4625 | ✅ Detected |
 | 3 | [**Suspicious PowerShell**](Detections/03-suspicious_powershell_detection.md) | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1, 3 | ✅ Detected |
-| 4 | [**LOLBin Abus Attempt (certutil.exe)**](Detections/04-LOLBin_detection.md) | [T1105](https://attack.mitre.org/techniques/T1105/), [T1218](https://attack.mitre.org/techniques/T1218/) | Sysmon 1, 3; Microsoft Defender 1116/1117 | ✅ Detected (blocked) |
+| 4 | [**LOLBin Abuse Attempt (certutil.exe)**](Detections/04-LOLBin_detection.md) | [T1105](https://attack.mitre.org/techniques/T1105/), [T1218](https://attack.mitre.org/techniques/T1218/) | Sysmon 1, 3; Microsoft Defender 1116/1117 | ✅ Detected (blocked) |
 | 5 | [**Log Clearing**](Detections/05-log_clearing_detection.md) | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Windows Security 1102 | ✅ Detected |
 
 <br><br>

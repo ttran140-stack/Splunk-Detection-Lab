@@ -21,7 +21,7 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 
 ## Before Running...
 * **Make a test account to brute force** (in this case user `test` with password `testaccount9`)
-<img src="../images/show_new_localacc.png" alt="Splunk Search Results" width="510" length="396">
+<img src="../images/show_new_localacc.png" alt="'test' user account" width="510" length="396">
 <br>
 
 * **Ensure RDP is enabled** while also making sure the test account is also on Remote Desktop Users localgroup
@@ -30,7 +30,7 @@ Used Hydra to guess password of a test account over **Remote Desktop** using a l
 
 <br>
 
-![Add 'test' to RD localgrop/ensuring Logon Auditing is On](../images/add_rdp_localgroup.png)
+![Add 'test' to RD localgroup/ensuring Logon Auditing is On](../images/add_rdp_localgroup.png)
 
 <br><br>
 
@@ -145,7 +145,7 @@ index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
 * **Who:** User `test`
 * **What happened:** A single source attempted 5 failed logins to user account `test` before successfully logging in, which exhibits a brute force login.
 * **When**: `17:46:25  2026-12-23` UTC
-* **Severity:** High: Account with priveleges is potentially compromised since there is a successful login.
+* **Severity:** High: Account with privileges is potentially compromised since there is a successful login.
     * If there's no successful login, Severity is Medium
 * **Verdict:** True positive: Since attack was simulated for project purposes
 
