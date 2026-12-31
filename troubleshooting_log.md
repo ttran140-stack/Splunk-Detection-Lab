@@ -36,6 +36,8 @@
 | **Cause:** | Time range picker was on "All time (real-time)", which would only collect events that happen after the search (continous **real-time** search) |
 | **Fix:** | Switched the time range picker to "Last 15 minutes", "Last 30 minutes", "Last 24 hours", etc. |
 
+<br>
+
 ## 5. Search Outputted Empty Statistics (No Search results)
 
 | **Symptom:** | Statistics tab in Splunk Search showed nothing, while there were events within the events tab |
