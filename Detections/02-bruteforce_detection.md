@@ -99,7 +99,7 @@ index=wineventlog EventCode=4625
 | stats count by IpAddress, TargetUserName
 | where count >= 5
 ```
-* Counts failed login attempts based on IP Address and the UserName that's targetted (`trant`).
+* Counts failed login attempts based on IP Address and the UserName that's targetted (`test`).
 
 | Line | What it does |
 | :--- | :--- |
@@ -111,7 +111,7 @@ index=wineventlog EventCode=4625
 
 **Results:**
 ![Failed Login Detection](../images/bruteforce_search2.png)
-* Again, this search detects only **1 IP Address** (Kali Linux VM) 192.168.20.12, that **targets user `trant`** and **failed to login 5 or more times**.
+* Again, this search detects only **1 IP Address** (Kali Linux VM) 192.168.20.12, that **targets user `test`** and **failed to login 5 or more times**.
     * Due to the context of the lab, the threshold is 5 or more. For real SOC environments, the threshold would likely to be much higher than 5
 
 <br><br>
@@ -142,8 +142,8 @@ index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
 <br><br>
 
 ## Analyst Assessment
-* **Who:** User `trant`
-* **What happened:** A single source attempted 5 failed logins to user account `trant` before successfully logging in, which exhibits a brute force login.
+* **Who:** User `test`
+* **What happened:** A single source attempted 5 failed logins to user account `test` before successfully logging in, which exhibits a brute force login.
 * **When**: `17:46:25  2026-12-23` UTC
 * **Severity:** High: Account with priveleges is potentially compromised since there is a successful login.
     * If there's no successful login, Severity is Medium

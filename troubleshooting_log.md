@@ -27,3 +27,17 @@
 | **Diagnosis:** | Within `inputs.conf`, there was no `index=` lines, and there wasn't a Sysmon stanza |
 | **Cause:** | Ignorance to properly setting up these Splunk Add-ons |
 | **Fix:** | Added `index = wineventlog` to each stanza, and created new Powershell/Sysmon stanzas in `inputs.conf` |
+
+<br>
+
+## 4. Real-time Searches gave Small and Useless Counts for Detections
+
+| **Symptom:** | Searches set on real-time for the time range picker only outputted a handful of events that would cover only a few minutes |
+| **Cause:** | Time range picker was on "All time (real-time)", which would only collect events that happen after the search (continous **real-time** search) |
+| **Fix:** | Switched the time range picker to "Last 15 minutes", "Last 30 minutes", "Last 24 hours", etc. |
+
+## 5. Search Outputted Empty Statistics (No Search results)
+
+| **Symptom:** | Statistics tab in Splunk Search showed nothing, while there were events within the events tab |
+| **Cause:** | There were wrong field names within the search such as `Source_Address` or `Destination_Port`. Since Splunk doesn't give an error alert when wrong field names are used, it just returns empty results |
+| **Fix:** | Ran `\| field summary` to find actual field names that are used within the Splunk Windows add-ons (`SourceAddress` & `DestPort`), and replaced original field names with those in the search |
