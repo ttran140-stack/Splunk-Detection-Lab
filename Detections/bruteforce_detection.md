@@ -105,7 +105,7 @@ index=wineventlog EventCode=4625
 | :--- | :--- |
 | `index=wineventlog EventCode=4625` | Filters traffic to only failed logins |
 | `stats count by IpAddress, TargetUserName` | Counts login failures by distinct source and account |
-| `where count > 5` | Only retains sources that have 5 failed logins or   |
+| `where count > 5` | Only retains sources that have 5 failed logins or more  |
 
 <br>
 

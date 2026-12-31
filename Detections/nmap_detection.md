@@ -129,7 +129,7 @@ index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 
 ### Result:
 ![Splunk Search for Successful Port Scans](../images/nmap-detection-spl.png)
-* Shows that there were 5 distinct ports that were allowed connection coming from the suspect IP (192.169.20.12)
+* Shows that there were 5 distinct ports that were allowed connection coming from the suspect IP (192.168.20.12)
     *Are exactly the same port numbers as the **open ports** shown in the nmap scan results
 
 <br><br>

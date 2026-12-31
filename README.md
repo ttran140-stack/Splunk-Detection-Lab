@@ -39,9 +39,11 @@
 ## Detection Instances 🔎
 | # | Attack | MITRE ATT&CK | Main Events | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Nmap Scan** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | 5152 | ✅ Detected |
-| 2 | **Brute Force Attack** | [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) | 4624, 4625 | 🔜 Planned |
-| 3 | **Suspicious PowerShell** | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1 | 🔜 Planned |
+| 1 | **Nmap Scan** | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | 5152, 5156 | ✅ Detected |
+| 2 | **Brute Force Attack** | [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) | 4624, 4625 | ✅ Detected |
+| 3 | **Suspicious PowerShell** | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1, 3 | ✅ Detected |
+| 4 | [**LOLBin Abus Attempt (certutil)**](Detections/lolbin_detection.md) | [T1105](https://attack.mitre.org/techniques/T1105/), [T1218](https://attack.mitre.org/techniques/T1218/) | Sysmon 1, 3; Microsoft Defender 1116/1117 | ✅ Detected (blocked) |
+| 5 | [**Log Clearing**](Detections/log_clearing_detection.md) | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | 1102 | ✅ Detected |
 
 <br><br>
 
