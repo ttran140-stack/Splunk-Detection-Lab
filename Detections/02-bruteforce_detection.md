@@ -86,7 +86,7 @@ index=wineventlog EventCode=4625
 | stats count by IpAddress
 ```
 * This search counts failed logins by each distinct IP Address that attempts to login
-**Result:**
+**Results:**
 ![Failed Logins by IP Analysis](../images/bruteforce_search1.png)
 * In this instance, only **1 IP Address** (Kali Linux VM) `192.168.20.12`, is detected to have **5 failed logins**
     * Real brute force attacks would have dozens to hundreds of failed logins, not just a couple
@@ -97,7 +97,7 @@ index=wineventlog EventCode=4625
 ```spl
 index=wineventlog EventCode=4625
 | stats count by IpAddress, TargetUserName
-| where count > 5
+| where count >= 5
 ```
 * Counts failed login attempts based on IP Address and the UserName that's targetted (`trant`).
 
@@ -105,14 +105,14 @@ index=wineventlog EventCode=4625
 | :--- | :--- |
 | `index=wineventlog EventCode=4625` | Filters traffic to only failed logins |
 | `stats count by IpAddress, TargetUserName` | Counts login failures by distinct source and account |
-| `where count > 5` | Only retains sources that have 5 failed logins or more  |
+| `where count >= 5` | Only retains sources that have 5 failed logins or more  |
 
 <br>
 
-**Result:**
+**Results:**
 ![Failed Login Detection](../images/bruteforce_search2.png)
-* Again, this search detects only **1 IP Address** (Kali Linux VM) 192.168.20.12, that **targets user `trant`** and **failed to login 5 times**.
-    * Due to the context of the lab, the threshold is more than 5. For real SOC environments, the threshold would likely to be much higher than 5
+* Again, this search detects only **1 IP Address** (Kali Linux VM) 192.168.20.12, that **targets user `trant`** and **failed to login 5 or more times**.
+    * Due to the context of the lab, the threshold is 5 or more. For real SOC environments, the threshold would likely to be much higher than 5
 
 <br><br>
 
@@ -135,7 +135,7 @@ index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
 
 <br>
 
-**Result:**
+**Results:**
 ![Bruteforce Success Investigation](../images/bruteforce_search3.png)
 * This search displays that **1 IP Address** (Kali Linux VM) `192.168.20.12`, detected to have **5 failed logins** with **1 successful login**
 
@@ -164,7 +164,7 @@ index=wineventlog (EventCode=4624 OR EventCode=4625) IpAddress="<SUSPECT_IP>"
 * **Attacker Using Many Different Source IPs**
     * Hides the actual source of the attack, which can prevents mitigation
 * **Password Spraying**
-    * The second search in detections to *only reveal brute force attacks* has a threshold of above 5 failed logins. Password spraying can avoid this search.
+    * The second search in detections to *only reveal brute force attacks* has a threshold of 5 or more failed logins. Password spraying can avoid this search.
 * **Low-and-Slow Brute Force Attack**
     * Slower guessing can go over the "in the past 15 minutes" time range for searches, which stays under failed login count threshold (missed detection)
 * **Saved and outdated automatic password attempts**

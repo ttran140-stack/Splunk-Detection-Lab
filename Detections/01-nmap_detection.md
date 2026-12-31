@@ -35,7 +35,7 @@ This runs a basic ping scan without scanning any ports to check if the victim IP
 
 <br>
 
-* **Next:**
+### Next:
 ```bash
 sudo nmap -Pn -p 445 <Victim_IP>
 ```
@@ -43,7 +43,7 @@ This is a SYN port scan for TCP port 445 to check if SMB can be reached even wit
 
 <br>
 
-* **If the last nmap SYN scan works, Search in Splunk:**
+### If the last nmap SYN scan works, Search in Splunk:
 ```
 index=wineventlog SourceAddress="Attacker_IP" | table _time, EventCode, SourceAddress, DestPort
 ```
@@ -51,20 +51,20 @@ A row showing at least **one DestPort with 445** confirms that end-to-end networ
 
 <br>
 
-### Results:
+**Results**:
 ![Pre-scan Nmap Results](../images/nmap-windowsdetection.png)
 * The first nmap ping scan shows that the ping went through successfully, with 1 IP scanned in 0.08 seconds
 * The second SYN 445 port scan shows that port 445 is open
 
 <br>
 
-**Confirm End-to-End Logging Through Splunk:**
+### Confirm End-to-End Logging Through Splunk:
 ![Pre-scan 445 SPL search](../images/splunk-search-port445.png)
 
 <br><br>
 
 ## Attack Simulation
-* Actual Scan From Kali Linux VM to Windows VM:
+### Actual Scan From Kali Linux VM to Windows VM:
 ```bash
 sudo nmap -n -Pn -sS <Victim_IP>
 ```
@@ -77,7 +77,7 @@ sudo nmap -n -Pn -sS <Victim_IP>
 | `-sS` | SYN scan; develop a connection to all ports without completing the full 3-Way TCP handshake |
 * Since there's no `-p`, it scans the 1,000 most common ports
 
-### Results:
+**Results:**
 ![Final Nmap Scan](../images/actual-nmap-scan.png)
 * Open Ports:
     * 135/tcp → Remote Procedure Call
@@ -91,7 +91,7 @@ sudo nmap -n -Pn -sS <Victim_IP>
 ## Detection ✅🔍
 * Time Range Picker in all of these Splunk Searches are set to **In the past 15 minutes**
 
-**In Splunk:**
+### In Splunk:
 ```spl
 index=wineventlog EventCode=5152
 | stats dc(DestPort) as ports_tried by SourceAddress
@@ -105,7 +105,7 @@ index=wineventlog EventCode=5152
 
 <br>
 
-### Results:
+**Results:**
 ![Splunk Nmap Detection](../images/spl-detection-search-nmap.png)
 * Returns Kali Linux (Attacker) VM IP address (192.168.20.12) with 995 counted failed port scans
 
@@ -116,7 +116,7 @@ Now that there's a suspicious IP source, the next issue is finding out what traf
 
 <br>
 
-* In Splunk:
+### In Splunk:
 ```spl
 index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 | stats count by DestPort
@@ -127,7 +127,7 @@ index=wineventlog EventCode=5156 SourceAddress="<Suspect_IP>"
 | `SourceAddress="<Suspect_IP>` | Filters to capture traffic only from a specific suspected IP |
 | `stats count by DestPort` | Lists distinct ports (DestPort) that the source connected to, and amount of times the IP connected to it (count) |
 
-### Result:
+**Results:**
 ![Splunk Search for Successful Port Scans](../images/nmap-detection-spl.png)
 * Shows that there were 5 distinct ports that were allowed connection coming from the suspect IP (192.168.20.12)
     *Are exactly the same port numbers as the **open ports** shown in the nmap scan results
