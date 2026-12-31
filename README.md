@@ -39,11 +39,11 @@
 ## Detection Instances 🔎
 | # | Attack | MITRE ATT&CK | Main Events | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | [**Nmap Scan**](Detections/nmap_detection1.md) | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | Windows Security 5152, 5156 | ✅ Detected |
-| 2 | [**Brute Force Attack**](Detections/bruteforce_detection2.md) | [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) | Windows Security 4624, 4625 | ✅ Detected |
-| 3 | [**Suspicious PowerShell**](Detections/suspicious_powershell_detection3.md) | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1, 3 | ✅ Detected |
-| 4 | [**LOLBin Abus Attempt (certutil)**](Detections/lolbin_detection4.md) | [T1105](https://attack.mitre.org/techniques/T1105/), [T1218](https://attack.mitre.org/techniques/T1218/) | Sysmon 1, 3; Microsoft Defender 1116/1117 | ✅ Detected (blocked) |
-| 5 | [**Log Clearing**](Detections/log_clearing_detection5.md) | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Windows Security 1102 | ✅ Detected |
+| 1 | [**Nmap Scan**](Detections/01-nmap_detection.md) | [T1046: Network Service Discovery](https://attack.mitre.org/techniques/T1046/) | Windows Security 5152, 5156 | ✅ Detected |
+| 2 | [**Brute Force Attack**](Detections/02-bruteforce_detection.md) | [T1110: Brute Force](https://attack.mitre.org/techniques/T1110/) | Windows Security 4624, 4625 | ✅ Detected |
+| 3 | [**Suspicious PowerShell**](Detections/03-suspicious_powershell_detection.md) | [T1059.001: PowerShell](https://attack.mitre.org/techniques/T1059/001/) | Sysmon 1, 3 | ✅ Detected |
+| 4 | [**LOLBin Abus Attempt (certutil)**](Detections/04-LOLBin_detection.md) | [T1105](https://attack.mitre.org/techniques/T1105/), [T1218](https://attack.mitre.org/techniques/T1218/) | Sysmon 1, 3; Microsoft Defender 1116/1117 | ✅ Detected (blocked) |
+| 5 | [**Log Clearing**](Detections/05-log_clearing_detection.md) | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Windows Security 1102 | ✅ Detected |
 
 <br><br>
 
