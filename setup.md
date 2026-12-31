@@ -213,5 +213,5 @@ Confirm that the file **`inputs.conf`** is exactly the same as the ***
 
 Take a **snapshot** of both VMs once everything passes for pre-attack baseline and backup
 
-<br><br>
+
 
