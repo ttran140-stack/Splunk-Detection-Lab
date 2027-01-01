@@ -6,6 +6,29 @@
 <br><br>
 
 ## Repository Architecture
+```
+Splunk-Detection-Lab/
+├── README.md                                   # Project Overview
+├── setup.md                                    # Details on setting up/configuring the lab
+├── troubleshooting_log.md                      # Issues ran into, and how it was fixed
+│
+├── Detections/                                 
+│   ├── 01-nmap_detection.md                    # Nmap Scan Detection Report
+│   ├── 02-bruteforce_detection.md              # Bruteforce Attack Detection Report
+│   ├── 03-suspicious_powershell_detection.md   # Encoded PowerShell Execution Detection Report
+│   ├── 04-LOLBin_detection.md                  # LOLBin Abuse Attempt using certutil Detection Report
+│   └── 05-log_clearing_detection.md            # Windows Security Log Clearing Detection Report
+│
+├── splunk_config_files/                        # Splunk File Configuration used for this Lab
+│   ├── splunk/
+│   │   ├── indexes.conf                        # Creates both indexes (wineventlog and sysmon)
+│   │   ├── inputs.conf                         # Filter out which events to ingest
+│   │   └── limits.conf                         # Allows to install app within Splunk
+│   └── splunkuniversalforwarder/
+│       └── outputs.conf                        # Sends log data to Splunk through port 9997
+│
+└── images/                                     
+```
 
 <br><br>
 
