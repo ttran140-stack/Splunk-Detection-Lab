@@ -27,7 +27,7 @@ Splunk-Detection-Lab/
 │   └── splunkuniversalforwarder/
 │       └── outputs.conf                        # Sends log data to Splunk through port 9997
 │
-└── images/                                     
+└── images/...                                
 ```
 
 <br><br>
